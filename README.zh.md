@@ -128,6 +128,7 @@ npx -y @nomadamas/k-skill@0 update
 | [韩国企业账簿自动化](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | 基于 `kimlawtech/korean-jangbu-for` 的银行卡·银行·收据·税务发票输入 → 生成标准交易明细·会计科目·交付税务师的 CSV·经营报告的薄封装 |
 | [Popbill (팝빌) 业务 API](docs/features/popbill.md) | `popbill` | 以本地 BYOK 方式调用 Popbill 电子税务发票·电子明细单·现金收据·短信·KakaoTalk·传真·停歇业/企业信息·账户查询·Hometax 采集 |
 | [Naver 搜索广告成效查询](docs/features/naver-ad-performance.md) | `naver-ad-performance` | 查询 Naver 搜索广告系列/广告组/关键词的展示数·点击数·广告费·CTR·CPC·转化数，以及相关关键词·月搜索量工具（只读，仅限本地运行） |
+| [Kakao Sync 一键注册配置](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | 在 Kakao Developers 控制台与 Kakao Business 中配置 Kakao Sync（카카오싱크）一键注册、KakaoTalk 频道关联与同意项审核，并提供 `precheck.py` 预检与敏感信息打码截图工具 |
 
 ### 🏛️ 政府扶持·采购
 

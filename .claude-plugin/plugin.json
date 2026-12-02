@@ -69,6 +69,7 @@
     "./k-skill-setup",
     "./kakao-bar-nearby",
     "./kakao-map",
+    "./kakao-sync-signup",
     "./kakaotalk-mac",
     "./kamis-food-price",
     "./kbl-results",

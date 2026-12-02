@@ -128,6 +128,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [韓国の事業者帳簿の自動化](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | `kimlawtech/korean-jangbu-for` ベースで、カード・銀行・レシート・税金計算書を入力 → 標準取引履歴・勘定科目・税理士提出用CSV・経営レポートを生成するthin wrapperです |
 | [Popbill（팝빌）業務API](docs/features/popbill.md) | `popbill` | Popbillの電子税金計算書・電子明細書・現金領収証・SMS・KakaoTalk・FAX・休廃業/企業情報・口座照会・Hometax（홈택스）収集をローカルBYOK方式で呼び出します |
 | [Naver検索広告のパフォーマンス照会](docs/features/naver-ad-performance.md) | `naver-ad-performance` | Naver検索広告のキャンペーン/広告グループ/キーワードのインプレッション数・クリック数・広告費・CTR・CPC・コンバージョン数を照会し、関連キーワード・月間検索ボリュームのツールを提供します（読み取り専用、ローカル実行専用） |
+| [Kakao Sync簡単会員登録設定](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | Kakao Developersコンソール・Kakao BusinessでKakao Sync（카카오싱크）簡単会員登録・KakaoTalkチャンネル連携・同意項目審査を設定し、`precheck.py`事前チェックと個人情報マスキングキャプチャを支援します |
 
 ### 🏛️ 政府支援・調達
 

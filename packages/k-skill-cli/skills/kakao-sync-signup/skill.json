@@ -1,0 +1,9 @@
+{
+  "name": "kakao-sync-signup",
+  "description": "카카오디벨로퍼스 콘솔과 카카오비즈니스에서 카카오싱크 간편가입·카카오톡 채널 연결·동의항목 심사를 설정하고 사전 점검(precheck)·민감정보 마스킹 캡처를 지원하는 스킬",
+  "profiles": [
+    "browser",
+    "action:submission"
+  ],
+  "frontmatter": "name: kakao-sync-signup\ndescription: >-\n  Set up Kakao Sync (카카오싱크 간편가입) for a Korean web service by driving the Kakao\n  Developers console and Kakao Business in the user's signed-in browser: app creation, biz app\n  conversion, business Kakao Channel (카카오톡 채널, 플친) creation and linking, consent items\n  (이름, 전화번호, 이메일, 성별, 출생 연도, 채널 추가), service terms with an optional 광고성 정보\n  수신 동의, 간편가입 ON, and Kakao reviews prepared so they pass on the first try. Use when\n  the user says \"카카오싱크 붙여줘\", \"카카오 간편가입\", \"카카오 로그인으로 전화번호 받기\",\n  \"동의항목 심사\", \"플친 추가 동의\", \"카카오톡 채널 연결\", or \"광고성 정보 수신 동의 약관\".\nlicense: MIT\nmetadata:\n  category: business\n  locale: ko-KR\n  phase: v1"
+}
