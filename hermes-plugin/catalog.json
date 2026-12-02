@@ -854,6 +854,21 @@
     ]
   },
   {
+    "name": "kakao-sync-signup",
+    "description": "카카오디벨로퍼스 콘솔과 카카오비즈니스에서 카카오싱크 간편가입·카카오톡 채널 연결·동의항목 심사를 설정하고 사전 점검(precheck)·민감정보 마스킹 캡처를 지원하는 스킬",
+    "category": "business",
+    "profiles": [
+      "browser",
+      "action:submission"
+    ],
+    "triggers": [
+      "우리 서비스에 카카오싱크 붙여줘\" / \"카카오 간편가입 설정해 줘",
+      "카카오 로그인으로 이름·전화번호 받기\" / \"개인정보 동의항목 심사 준비",
+      "카카오톡 채널 만들고 비즈니스 채널 심사·앱 연결해 줘\" / \"플친 추가 동의",
+      "광고성 정보 수신 동의 약관(KISA 기준) 점검하고 간편가입 켜 줘"
+    ]
+  },
+  {
     "name": "kakaotalk-mac",
     "description": "Search local KakaoTalk archives on Apple Silicon macOS through the katok CLI. 돌쇠에서는 공식 표면을 통한 후속 액션까지 진행한다.",
     "category": "messaging",

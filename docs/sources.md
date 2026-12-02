@@ -304,3 +304,4 @@
 - SEC EDGAR 공개 데이터 API: https://www.sec.gov/search-filings/edgar-application-programming-interfaces — `company-analysis`의 미국 제출 이력·XBRL 원천. `companyfacts` 값은 accession·form·filed·기간·단위로 개별 공시와 연결하고 SEC 접근 정책을 따른다.
 - Nasdaq 공개 종목 JSON: https://api.nasdaq.com/api/quote/ — `company-analysis`의 나스닥 상장 종목 표시 주가 후보. 종목·시장·거래일/시각과 수집 시각을 분리해 검증하며 구조가 바뀌면 가격을 제외한다.
 - 네이버증권 모바일 공개 JSON: https://m.stock.naver.com/api/stock/ — `company-analysis`의 한국 종목 표시 주가 후보인 제3자 비공식 표면. 종목코드·시장·거래일/시각·응답 구조가 검증되지 않으면 가격을 제외하며 안정성을 보장하는 공식 API로 취급하지 않는다.
+- `kakao-sync-signup` 업스트림 및 공식 문서: https://github.com/retention-corp/kakao-sync-signup (MIT License, Copyright (c) 2026 Retention Inc.) — 카카오 디벨로퍼스 공식 문서(https://developers.kakao.com/docs/latest/ko/kakaosync/common), 카카오비즈니스 채널 가이드, KISA 「불법스팸 방지를 위한 정보통신망법 안내서」를 바탕으로 콘솔·채널 설정 절차, 반려 사유, 사전 점검(`precheck.py`), 민감정보 마스킹 도구를 제공한다. 사용자 로그인 브라우저 세션에서 직접 동작하며 `k-skill-proxy`를 경유하지 않는다.

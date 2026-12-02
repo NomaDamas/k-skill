@@ -78,6 +78,7 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `k-skill-setup` | `operations` | 설치·업데이트·복구·브라우저/프록시/vault 연결을 적용하고 검증 |
 | `kakao-bar-nearby` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
 | `kakao-map` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
+| `kakao-sync-signup` | `submission` | 단일 인테이크·`precheck.py` 사전 점검·콘솔/채널 설정을 준비하고 `clarify` 승인 후 비가역 설정·심사 신청(로그인·휴대폰/전자증명서 인증은 사용자 인계) |
 | `kakaotalk-mac` | `lookup` | 로컬 카카오톡 아카이브 동기화·검색·chunk 조회 완료 |
 | `kbl-results` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `kbo-results` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |

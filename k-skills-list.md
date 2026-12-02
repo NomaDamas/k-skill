@@ -159,6 +159,7 @@
 - **joseon-sillok-search** — 조선왕조실록 원문 키워드 검색
 - **korean-heritage-search** — 국가유산 기록·상세·위치·월별 행사 검색
 - **naver-ad-performance** — 네이버 검색광고 노출·클릭·광고비·CTR·전환 조회
+- **kakao-sync-signup** — 카카오싱크 간편가입·카카오톡 채널 연결·동의항목 심사 설정 및 사전 점검
 
 ## k-skill 관리
 - **k-skill-setup** — 번들 설치·통합 CLI 사용·크리덴셜 해결·런타임 검증
