@@ -127,6 +127,7 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | [Korean business bookkeeping automation](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | Thin wrapper based on `kimlawtech/korean-jangbu-for` that takes card/bank/receipt/tax-invoice inputs and produces standardized transactions, account titles, an accountant handoff CSV, and a management report |
 | [Popbill (팝빌) business API](docs/features/popbill.md) | `popbill` | Call Popbill (팝빌) e-tax invoices, electronic statements, cash receipts, SMS, KakaoTalk, fax, business-open/close and corporate info, account lookup, and HomeTax collection in a local BYOK manner |
 | [Naver Search Ad performance lookup](docs/features/naver-ad-performance.md) | `naver-ad-performance` | Query Naver Search Ad campaign/ad group/keyword impressions, clicks, spend, CTR, CPC, and conversions, plus related-keyword and monthly-volume tools (read-only, local execution only) |
+| [Kakao Sync sign-up setup](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | Set up Kakao Sync (카카오싱크) simple sign-up, KakaoTalk Channel linking, and consent-item reviews in Kakao Developers and Kakao Business with `precheck.py` validation and masked screenshot tools |
 
 ### 🏛️ Government Support & Procurement
 

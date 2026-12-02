@@ -135,6 +135,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [한국 사업자 장부 자동화](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | `kimlawtech/korean-jangbu-for` 기반 카드·은행·영수증·세금계산서 입력 → 표준 거래내역·계정과목·세무사 전달 CSV·경영 리포트 생성 thin wrapper |
 | [팝빌 업무 API](docs/features/popbill.md) | `popbill` | 팝빌 전자세금계산서·전자명세서·현금영수증·문자·카카오톡·팩스·휴폐업/기업정보·계좌조회·홈택스 수집을 로컬 BYOK 방식으로 호출 |
 | [네이버 검색광고 성과 조회](docs/features/naver-ad-performance.md) | `naver-ad-performance` | 네이버 검색광고 캠페인/광고그룹/키워드의 노출수·클릭수·광고비·CTR·CPC·전환수 조회, 연관키워드·월간 조회수 도구 (읽기 전용, 로컬 실행 전용) |
+| [카카오싱크 간편가입 설정](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | 카카오디벨로퍼스 콘솔·카카오비즈니스에서 카카오싱크 간편가입·카카오톡 채널 연결·동의항목 심사를 설정하고 `precheck.py` 사전 점검·민감정보 마스킹 캡처를 지원 |
 
 ### 🏛️ 정부지원·조달
 
