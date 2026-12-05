@@ -61,7 +61,6 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `han-river-water-level` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `hankookilbo-news` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `highway-traffic-status` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
-| `hola-poke-yeoksam` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `heyyumi` | `booking` | 예약 가능한 매장 검색 → `clarify` 후 `reserve` 전송 → `cli.next`로 매장 수락/거절 확인 |
 | `household-waste-info` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `housing-official-price` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
@@ -170,7 +169,6 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `daangn-used-goods-search` | [#445](https://github.com/NomaDamas/k-skill/issues/445) |
 | `daiso-product-search` | [#452](https://github.com/NomaDamas/k-skill/issues/452) |
 | `danawa-price-search` | [#446](https://github.com/NomaDamas/k-skill/issues/446) |
-| `hola-poke-yeoksam` | [#447](https://github.com/NomaDamas/k-skill/issues/447) |
 | `market-kurly-search` | [#454](https://github.com/NomaDamas/k-skill/issues/454) |
 | `ohou-today-deal` | [#448](https://github.com/NomaDamas/k-skill/issues/448) |
 | `olive-young-search` | [#449](https://github.com/NomaDamas/k-skill/issues/449) |

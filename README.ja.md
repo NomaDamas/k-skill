@@ -201,7 +201,6 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | --- | --- | --- |
 | [KAMIS農水畜産物価格照会](docs/features/kamis-food-price.md) | `kamis-food-price` | KAMIS公式の農水畜産物の卸売・小売価格と期間比較値を照会します（プロキシ経由） |
 | [近くの飲み屋の照会](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | 現在地基準で、営業状態・メニュー・座席・電話番号を含む近くの飲み屋を照会します |
-| [Hola Poke駅三（올라포케 역삼）ポケ](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | Hola Poke駅三店のメニュー、店舗情報、イベント参加フローを案内します |
 | [BCカードeat.plのグルメ検索](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | 地域・駅・町基準のグルメ・飲食店・カフェ検索です。直近1か月の決済データに基づく売上上位と詳細リンクを提供します |
 | [HeyYumi（헤이유미）予約可能なグルメ検索・飲食店予約](docs/features/heyyumi.md) | `heyyumi` | Googleログイン1回（キー不要）で地域・メニュー・条件別の飲食店・カフェを検索し、予約リクエストと店舗の承認/拒否確認、リアルタイムの空席・待ち状況の問い合わせができます。外国語で質問してもかまいません |
 

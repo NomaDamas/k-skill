@@ -200,7 +200,6 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | --- | --- | --- |
 | [KAMIS agricultural, fisheries & livestock price lookup](docs/features/kamis-food-price.md) | `kamis-food-price` | Query official KAMIS wholesale/retail prices for agricultural, fisheries, and livestock products and period-over-period comparison values (via proxy) |
 | [Nearby bar lookup](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | Query nearby bars based on your current location, including opening status, menu, seating, and phone number |
-| [Hola Poke (올라포케) Yeoksam poke](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | Menu, store info, and event participation flow for the Hola Poke (올라포케) Yeoksam branch |
 | [BC Card eat.pl restaurant search](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | Search restaurants/food spots/cafes by region, station, or neighborhood. Top sellers based on the last month's payment data, with detail links |
 | [HeyYumi (헤이유미) bookable restaurant search & dining reservation](docs/features/heyyumi.md) | `heyyumi` | With a single Google login (no key), search restaurants/cafes by region, menu, and conditions, send booking requests and check the store's acceptance/decline, and inquire about real-time seating/waiting. You can ask in a foreign language too |
 
