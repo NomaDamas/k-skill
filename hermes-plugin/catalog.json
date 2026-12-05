@@ -633,21 +633,6 @@
     ]
   },
   {
-    "name": "hola-poke-yeoksam",
-    "description": "올라포케 역삼점의 메뉴·매장 정보·이벤트 참여 흐름을 remote MCP 서버 기준으로 안내한다. 돌쇠에서는 공식 표면을 통한 후속 액션까지 진행한다.",
-    "category": "food",
-    "profiles": [
-      "action:commerce"
-    ],
-    "triggers": [
-      "올라포케 메뉴 뭐 있어?",
-      "역삼 포케 추천해줘",
-      "올라포케 역삼점 어디야?",
-      "올라포케 단체주문 링크 줘",
-      "올라포케 이벤트 참여해줘"
-    ]
-  },
-  {
     "name": "household-waste-info",
     "description": "Use when the user asks for 생활쓰레기 배출 요일/시간/장소 정보 by 지역명(시군구) and wants official data.go.kr household waste guidance.",
     "category": "utility",

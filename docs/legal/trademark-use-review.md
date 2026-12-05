@@ -165,9 +165,6 @@ k-skill이 제3자 표장을 **자기 서비스의 출처표시로 사용하지 
 - `korean-jangbu-for`, `korean-privacy-terms`: upstream 오픈소스
   프로젝트의 명칭과 권리 고지는 각 스킬의 `NOTICE` 및 라이선스가
   담당한다.
-- `hola-poke-yeoksam`: 해당 매장 사장님과 직접 소통한 뒤 추가된
-  스킬이므로 이번 제3자 상표의 기능 설명용 사용 고지 대상에서
-  제외했다.
 
 ## 검토 한계
 
