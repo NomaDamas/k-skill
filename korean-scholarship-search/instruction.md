@@ -73,9 +73,10 @@
 
 ## Prerequisites
 
-- 최신 웹 검색 가능 환경
+- 최신 웹 검색 가능 환경 (에이전트에 웹 검색/페이지 읽기 도구가 없으면 아래 `2-2` 의 키 없는 fallback 사용)
 - 인터넷 연결
 - 선택: `python3` 3.8+ (`scripts/scholarship_filter.py` helper 사용 시)
+- 선택: `uv` (`2-2` fallback 사용 시)
 
 ## Workflow
 
@@ -102,6 +103,8 @@
 - `site:*.ac.kr 장학 공고 {학교명} {전공}`
 - `site:*.or.kr 장학생 선발 {키워드}`
 - `site:*.go.kr 장학금 공고 {지역명}`
+
+에이전트에 웹 검색 도구가 있으면 그 도구를 그대로 쓴다. 없으면 `2-2` 를 따른다.
 
 ### 2-1. 학교/학과 완전 탐색 모드
 
@@ -130,6 +133,32 @@ npx -y @nomadamas/k-skill@0 exec korean-scholarship-search scripts/university_se
 ```bash
 npx -y @nomadamas/k-skill@0 exec korean-scholarship-search scripts/university_search_plan.py -- --nationwide --year 2026
 ```
+
+### 2-2. 웹 검색 도구가 없을 때: WebRouter 키 없는 fallback
+
+로컬 모델이나 웹 검색 도구가 꺼진 에이전트처럼 검색·페이지 읽기 도구가 없을 때는 [WebRouter](https://github.com/Nimbleway/webrouter) CLI를 `uvx` 로 실행해 같은 검색 패턴을 쓴다. API 키나 가입 없이 동작하고, stdout 은 JSON 한 객체다.
+
+검색 (`results[].title`, `results[].url`, `results[].content`):
+
+```bash
+uvx --from 'webrouter>=0.17' webrouter search "국가장학금 2027 1학기 신청" --include-domain kosaf.go.kr -n 5
+uvx --from 'webrouter>=0.17' webrouter search "부산대학교 장학 공고 2026" -n 10
+```
+
+`site:` 연산자 대신 `--include-domain <도메인>` 을 반복해서 줄 수 있다.
+
+공고 본문 읽기 (`documents[].content` 에 markdown 본문):
+
+```bash
+uvx --from 'webrouter>=0.17' webrouter extract "https://<공식 공고 URL>"
+```
+
+주의:
+
+- 검색 결과는 후보 발견에만 쓴다. 금액·자격·신청 기간은 `extract` 로 연 공식 공고 본문에서 확인한다. 결과에 게시일(`published_date`)이 비어 있을 수 있으므로 날짜는 본문 기준으로 적는다.
+- 실패하면 stdout 은 비고 stderr 에 `{"error": {...}}` 가 나온다. 그 경우 해당 소스를 "미확인" 으로 두고 다른 축 검색을 계속한다.
+- 환경 변수에 Tavily, Exa 등 검색 provider API 키가 있으면 WebRouter가 그 키를 사용할 수 있고 해당 provider 요금이 발생할 수 있다. 키 없이 쓰려면 그런 변수를 비운 셸에서 실행한다.
+- 첨부 PDF/HWP 는 이 fallback 범위 밖이다. 첨부 링크만 남기고 `hwp` 등 다른 스킬이나 사용자 확인으로 넘긴다.
 
 ### 3. 각 후보를 정규화한다
 
