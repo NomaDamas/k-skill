@@ -114,6 +114,7 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `library-book-search` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
 | `localdata-business-status` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `lotto-results` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
+| `macro-weekly-briefing` | `lookup` | 미국·한국 주간 완료 세션을 독립 판별해 공개 시장 데이터를 조회하고, 미확인 수치는 추정 없이 6개 섹션 매크로 주간 브리핑으로 정리 |
 | `market-event-impact` | `lookup` | 사건의 공식 발표·당시 보도·확정 가격을 대조하고, 교차자산 영향과 근거등급을 한국어로 설명 |
 | `market-kurly-search` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `mfds-drug-safety` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |

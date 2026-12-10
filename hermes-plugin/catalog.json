@@ -1370,6 +1370,22 @@
     ]
   },
   {
+    "name": "macro-weekly-briefing",
+    "description": "미국·한국 거래 캘린더별로 주간 완료 세션을 독립 판별해 금리·미국 증시·FX·원자재·한국 시장을 6개 고정 섹션으로 정리하는 매크로 주간 브리핑을 작성한다. Use when the user asks 주간 브리핑, 매크로 주간 브리핑, 주간 시황, 위클리 브리핑, 이번 주 시장 정리. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 일간 모닝 브리핑(macro-morning-briefing), 투자 권유·매매 판단.",
+    "category": "finance",
+    "profiles": [
+      "lookup",
+      "browser"
+    ],
+    "triggers": [
+      "매크로 주간 브리핑 작성해줘",
+      "이번 주 금융시장 주간 시황 정리해줘",
+      "주간 브리핑 만들어줘",
+      "위클리 마켓 브리핑 정리",
+      "지난주 글로벌·한국 시장 요약과 다음 주 일정 정리"
+    ]
+  },
+  {
     "name": "market-event-impact",
     "description": "GS Quant의 event_study·event_impact_analysis·CalendarAlignment 구조에서 영감을 받아, 정례 발표와 비정형 사건의 핵심 변화 및 시장 해석을 공식자료·당시 보도·검증 가격으로 정리한다. 교차자산 전달경로를 살피고 이벤트 스터디는 보조 증거로 제시하며, 유사사례와 다음 촉매를 한국어로 설명한다. Use for named market-moving events. Not for live quotes, forecasts, or investment advice.",
     "category": "finance",
