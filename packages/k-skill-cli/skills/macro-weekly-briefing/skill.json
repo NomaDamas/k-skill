@@ -1,0 +1,9 @@
+{
+  "name": "macro-weekly-briefing",
+  "description": "미국·한국 거래 캘린더별로 주간 완료 세션을 독립 판별해 금리·미국 증시·FX·원자재·한국 시장을 6개 고정 섹션으로 정리하는 매크로 주간 브리핑을 작성한다. Use when the user asks 주간 브리핑, 매크로 주간 브리핑, 주간 시황, 위클리 브리핑, 이번 주 시장 정리. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 일간 모닝 브리핑(macro-morning-briefing), 투자 권유·매매 판단.",
+  "profiles": [
+    "lookup",
+    "browser"
+  ],
+  "frontmatter": "name: macro-weekly-briefing\ndescription: 미국·한국 거래 캘린더별로 주간 완료 세션을 독립 판별해 금리·미국 증시·FX·원자재·한국 시장을 6개 고정 섹션으로 정리하는 매크로 주간 브리핑을 작성한다. Use when the user asks 주간 브리핑, 매크로 주간 브리핑, 주간 시황, 위클리 브리핑, 이번 주 시장 정리. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 일간 모닝 브리핑(macro-morning-briefing), 투자 권유·매매 판단.\nlicense: MIT\nmetadata:\n  category: finance\n  locale: ko-KR\n  phase: v1"
+}

@@ -60,7 +60,7 @@ If k-skill connects your agent to **Korean services**, the two below connect it 
 
 ## What Can It Do
 
-We've divided a total of 134 skills into categories by area of Korean daily life. Each area is organized in its own table below.
+We've divided a total of 136 skills into categories by area of Korean daily life. Each area is organized in its own table below.
 
 ### 🚉 Mobility, Transit & Travel
 
@@ -165,6 +165,7 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | [Bank of Korea (한국은행) ECOS economic statistics lookup](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | Query time series for the base rate, exchange rates, consumer price index, and money supply, plus 100 key indicators, via the Bank of Korea (한국은행) ECOS Open API |
 | [Korea–US government bond market analysis](docs/features/government-bond-analysis.md) | `government-bond-analysis` | Verify Korean and US government bond yields and curve changes, the 10-year yield spread on the same observation date, and official auction/monetary policy schedules, and present them in a fixed format |
 | [Multi-asset morning briefing](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | Independently verify the most recently completed US and Korean sessions, and write up 7 sections with supporting links covering global stocks, rates, FX, commodities, volatility, the Korean transmission path, and the schedule for the next 5 trading days (no login or API key required) |
+| [Macro weekly briefing](docs/features/macro-weekly-briefing.md) | `macro-weekly-briefing` | Independently identify completed weekly sessions by US and Korean trading calendars, and compile global rates, equities, FX, commodities, the Korean market, and next week's economic calendar into a fixed 6-section briefing with sources (no login or API key required) |
 | [Per-event market reaction research](docs/features/market-event-impact.md) | `market-event-impact` | Inspired by GS Quant's event_study, event_impact_analysis, and CalendarAlignment structures, investigate the key changes and market interpretation of regular and irregular events and their cross-asset transmission paths, present event studies as supporting evidence, and summarize similar cases and next catalysts (no login or API key required) |
 
 ### 💊 Health & Medical

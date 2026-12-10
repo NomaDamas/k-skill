@@ -1,6 +1,6 @@
 # k-skill 스킬 리스트
 
-한국 특화 검색·조회·자동화 에이전트 스킬 모음 (총 134개)
+한국 특화 검색·조회·자동화 에이전트 스킬 모음 (총 136개)
 
 ## 쇼핑 · 커머스
 - **coupang-product-search** — 쿠팡 Partners API로 상품 검색·로켓배송·가격 후보 비교
@@ -71,6 +71,7 @@
 
 ## 금융 · 투자 · 통계
 - **multi-asset-morning-briefing** — 글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로 7섹션 브리핑
+- **macro-weekly-briefing** — 미국·한국 주간 완료 세션 기반 금리·증시·FX·원자재·한국시장 6섹션 주간 브리핑
 - **market-event-impact** — 정례 발표·비정형 사건의 교차자산 전달경로·시장 해석 정리
 - **government-bond-analysis** — 한·미 국채 커브 변화·금리차·입찰/통화정책 일정 분석
 - **korean-bond-search** — 한국 채권 발행조건·잔액·CALL/PUT·CB/EB/BW 검색·비교
