@@ -1,6 +1,6 @@
 # 모닝 브리핑 작성·검증 규칙
 
-`multi-asset-morning-briefing`이 본문을 쓰기 전에 따르는 세부 규칙이다. 우선순위는 **정확성 > 출처 품질 > 관련성 > 간결성 > 서사**다.
+`macro-morning-briefing`이 본문을 쓰기 전에 따르는 세부 규칙이다. 우선순위는 **정확성 > 출처 품질 > 관련성 > 간결성 > 서사**다.
 
 작성 순서는 **Data first. Interpretation second. Outlook last.** 이고, 확인되지 않은 정보로 문서를 채우지 않는다.
 

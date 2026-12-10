@@ -43,7 +43,7 @@ YYYY.MM.DD Morning Market Briefing
 아래는 `2026-09-17 15:59 KST`에 스킬을 끝까지 실행한 결과입니다. 콘텐츠 cutoff는 `07:00 KST`, 독립 확인된 미국·한국 최근 완료 세션은 모두 `2026-09-16`이며 공식 데이터 helper의 원천 실패는 0건이었습니다. helper 실행 뒤 최소 확인 범위 전체를 공식기관·거래소·주요 통신사로 보강했으며, 검증하지 못한 항목은 그대로 표시했습니다. 시점이 고정된 실행 예시이므로 최신 브리핑은 다음 명령으로 다시 생성해야 합니다.
 
 ```bash
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- \
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- \
   snapshot --briefing-date 2026-09-17
 ```
 
@@ -185,13 +185,13 @@ npx -y @nomadamas/k-skill@0 update
 ### 2. 에이전트 지침 확인
 
 ```bash
-npx -y @nomadamas/k-skill@0 instruct multi-asset-morning-briefing
+npx -y @nomadamas/k-skill@0 instruct macro-morning-briefing
 ```
 
 ### 3. 공식 기초 데이터 수집
 
 ```bash
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- \
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- \
   snapshot --briefing-date 2026-09-17
 ```
 
@@ -199,15 +199,15 @@ npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_dat
 
 ```bash
 # 미국 국채 금리
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- \
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- \
   yields --last 5 --session 2026-09-16
 
 # Cboe VIX
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- \
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- \
   cboe-vix --last 5 --session 2026-09-16
 
 # ECB 주요 통화쌍
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- \
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- \
   ecb-fx --last 5 --session 2026-09-16
 ```
 
@@ -223,11 +223,11 @@ npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_dat
 ## 테스트
 
 ```bash
-python -m unittest discover -s multi-asset-morning-briefing/tests -p "test_*.py"
-ruff format --check multi-asset-morning-briefing/scripts/market_data.py \
-  multi-asset-morning-briefing/tests/test_market_data.py
-ruff check multi-asset-morning-briefing/scripts/market_data.py \
-  multi-asset-morning-briefing/tests/test_market_data.py
+python -m unittest discover -s macro-morning-briefing/tests -p "test_*.py"
+ruff format --check macro-morning-briefing/scripts/market_data.py \
+  macro-morning-briefing/tests/test_market_data.py
+ruff check macro-morning-briefing/scripts/market_data.py \
+  macro-morning-briefing/tests/test_market_data.py
 ```
 
 오프라인 테스트 30건이 다음을 검증합니다.
@@ -243,7 +243,7 @@ ruff check multi-asset-morning-briefing/scripts/market_data.py \
 ## 저장소 구조
 
 ```text
-multi-asset-morning-briefing/
+macro-morning-briefing/
 ├── skill.json                 # frontmatter·profile 원본
 ├── instruction.md             # 에이전트 workflow 원본
 ├── SKILL.md                   # 자동 생성 CLI adapter

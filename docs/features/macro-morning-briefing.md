@@ -1,6 +1,6 @@
 # 멀티에셋 모닝 브리핑
 
-`multi-asset-morning-briefing`은 가장 최근 완료된 미국·한국 세션을 독립적으로 확인하고 글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로, 향후 5개 한국 거래일 일정을 7개 섹션으로 작성하는 조회·리서치 스킬이다.
+`macro-morning-briefing`은 가장 최근 완료된 미국·한국 세션을 독립적으로 확인하고 글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로, 향후 5개 한국 거래일 일정을 7개 섹션으로 작성하는 조회·리서치 스킬이다.
 
 ## 데이터 경로
 
@@ -18,10 +18,10 @@ FRED `series` 명령은 발표 지연을 명시하는 보조 fallback으로 유�
 ## 사용 예시
 
 ```bash
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- snapshot --briefing-date 2026-09-17
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- yields --last 5 --session 2026-09-16
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- cboe-vix --last 5 --session 2026-09-16
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- ecb-fx --last 5 --session 2026-09-16
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- snapshot --briefing-date 2026-09-17
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- yields --last 5 --session 2026-09-16
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- cboe-vix --last 5 --session 2026-09-16
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- ecb-fx --last 5 --session 2026-09-16
 ```
 
 `snapshot`은 `sessions`, `items`, `warnings`, `failures`를 반환한다. 각 item에는 `symbol`, `section`, `value`, `unit`, `observed`, `session`, `basis`, `source_name`, `source_url`이 들어간다. 한 원천이 실패해도 다른 원천은 계속 수집한다.
@@ -54,7 +54,7 @@ npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_dat
 ## 테스트
 
 ```bash
-python -m unittest discover -s multi-asset-morning-briefing/tests -p "test_*.py"
+python -m unittest discover -s macro-morning-briefing/tests -p "test_*.py"
 ```
 
 오프라인 테스트가 공식 원천 파서, ZIP 병합, curve 산술, 단위, 독립 세션, source failure 격리, 비정상 JSON, 응답 크기 제한과 실제 완성 브리핑 fixture의 제목·7개 섹션·링크·문체 계약을 검증한다.
