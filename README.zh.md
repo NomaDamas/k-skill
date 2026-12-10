@@ -165,7 +165,7 @@ npx -y @nomadamas/k-skill@0 update
 | [国家数据处 KOSIS 统计查询](docs/features/kosis-stats.md) | `kosis-stats` | 通过国家数据处运营的 KOSIS（国家统计门户）Open API 查询统计表检索·元数据·数据·大数据集（仅查询） |
 | [韩国银行 ECOS 经济统计查询](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | 通过韩国银行 ECOS Open API 查询基准利率·汇率·消费者物价指数·货币量时间序列及 100 大核心指标 |
 | [韩美国债市场分析](docs/features/government-bond-analysis.md) | `government-bond-analysis` | 验证韩国·美国国债利率与曲线变化、同一观测日的 10 年期利差、官方招标·货币政策日程，并以固定格式整理 |
-| [多资产晨间简报](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | 独立确认美国·韩国最近已结束的交易时段，将全球股票·利率·FX·大宗商品·波动率与韩国传导路径、未来 5 个交易日日程，写成带依据链接的 7 个部分（无需登录·API 密钥） |
+| [多资产晨间简报](docs/features/macro-morning-briefing.md) | `macro-morning-briefing` | 独立确认美国·韩国最近已结束的交易时段，将全球股票·利率·FX·大宗商品·波动率与韩国传导路径、未来 5 个交易日日程，写成带依据链接的 7 个部分（无需登录·API 密钥） |
 | [按事件的市场反应调研](docs/features/market-event-impact.md) | `market-event-impact` | 受 GS Quant 的 event_study·event_impact_analysis·CalendarAlignment 结构启发，调查定期·非典型事件的核心变化与市场解读、跨资产传导路径，将事件研究作为辅助证据呈现，并整理类似案例·下一个催化剂（无需登录·API 密钥） |
 
 ### 💊 健康·医疗
