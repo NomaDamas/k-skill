@@ -18,7 +18,7 @@
     "test": "node scripts/run-tests.js",
     "pack:dry-run": "node scripts/pack-dry-run.js",
     "ci": "npm run lint && npm run typecheck && npm run test && npm run test:store-longevity-mirror && npm run pack:dry-run",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && npm run generate:skill-stubs",
     "release:npm": "changeset publish",
     "sync:cli-skills": "node scripts/sync-cli-skills.js",
     "generate:skill-stubs": "node scripts/generate-skill-stubs.js",
