@@ -53,6 +53,7 @@ async function fetchBccardEatplSearch({
   query,
   instNm,
   baseUrl = null,
+  apiKey = null,
   relayUrl = null,
   relayToken = null,
   nextTraceNumber,
@@ -98,6 +99,7 @@ async function fetchBccardEatplSearch({
         accept: "application/json",
         "content-type": "application/json",
         "user-agent": "k-skill-proxy/bccard-eatpl",
+        ...(!viaRelay && apiKey ? { "x-api-key": apiKey } : {}),
         ...(viaRelay ? { authorization: `Bearer ${relayToken}` } : {})
       },
       body: JSON.stringify(body),
