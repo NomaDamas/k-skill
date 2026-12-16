@@ -3,7 +3,7 @@ const { BRANCHES, STEMS } = require("./constants");
 function calculatePillars(dateParts, timeParts) {
   const year = calculateYearPillar(dateParts);
   const month = calculateMonthPillar(dateParts, year);
-  const day = calculateDayPillar(dateParts);
+  const day = calculateDayPillar(dateParts, timeParts);
   const hour = timeParts ? calculateHourPillar(timeParts, day) : null;
 
   return { year, month, day, hour };
@@ -36,9 +36,10 @@ function calculateMonthPillar({ month, day }, yearPillar) {
   return makePillar(mod(monthStemStart + monthOffset, 10), branchIndex);
 }
 
-function calculateDayPillar({ year, month, day }) {
+function calculateDayPillar({ year, month, day }, timeParts) {
+  const isLateZi = Boolean(timeParts && timeParts.hour >= 23);
   const base = Date.UTC(1900, 0, 1, 12);
-  const birth = Date.UTC(year, month - 1, day, 12);
+  const birth = Date.UTC(year, month - 1, day + (isLateZi ? 1 : 0), 12);
   const diffDays = Math.round((birth - base) / 86400000);
 
   return makePillar(mod(diffDays, 10), mod(10 + diffDays, 12));
