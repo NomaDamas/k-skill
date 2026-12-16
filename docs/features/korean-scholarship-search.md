@@ -21,7 +21,7 @@
 ## 먼저 필요한 것
 
 - 인터넷 연결
-- 최신 웹 검색 가능 에이전트
+- 최신 웹 검색 가능 에이전트 (웹 검색 도구가 없으면 `uv` 로 [WebRouter](https://github.com/Nimbleway/webrouter) CLI를 키 없이 실행하는 fallback 사용. 명령은 스킬 instruction의 `2-2` 참고)
 - 선택: `python3` 3.8+ (`scripts/scholarship_filter.py` helper 사용 시)
 
 ## 추천 검색 순서
