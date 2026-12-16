@@ -36,19 +36,20 @@
 
 1. 장소명이 모호하면 먼저 행정구역 또는 도로명주소를 확인한다. `kakao-map` 스킬을 우선 사용한다. 이 경로는 k-skill-proxy가 중계하는 **카카오 공식 Local REST API** (`GET /v1/kakao-map/search/keyword`, `coord2address` 등)이다. 장소 해석에 카카오맵 웹 페이지를 스크래핑하지 않는다. 카카오맵 평점만 아래 5번 단계의 번들 헬퍼가 공개 검색 페이지에 표시된 값을 읽는다. 사용자가 지정한 경우 다른 지도 스킬로 교차 확인할 수 있다.
 2. 검색 중심은 장소의 정확한 주소에서 최소한 시·군·구와 도로명/동 단위로 정한다. eat.pl API는 텍스트 주소 부분일치 검색이며 반경(meter) 검색 API가 아니므로, API 결과를 실제 근처로 단정하지 말고 지도 스킬로 위치를 교차 확인한다.
-3. 다음 프록시 endpoint를 GET으로 호출한다.
+3. 다음 번들 Node.js 헬퍼(`scripts/eatpl-search.mjs`)로 eat.pl 가맹점을 조회한다. `curl`은 사용하지 않는다(페이북 Public Gateway에서 `curl` 요청이 차단될 수 있으며, 헬퍼는 Node.js `fetch`와 전용 `User-Agent`를 사용한다).
 
 ```bash
-curl -fsS --get "${KSKILL_PROXY_BASE_URL:-https://k-skill-proxy.nomadamas.org}/v1/bccard-eatpl/search" \
-  --data-urlencode 'location=서울 중구 을지로30길 20' \
-  --data-urlencode 'merTpbuzNm=카페'
+npx -y @nomadamas/k-skill@0 exec bccard-eatpl-search scripts/eatpl-search.mjs -- \
+  --location '서울 중구 을지로30길 20' \
+  --mer-tpbuz-nm '카페'
 ```
 
 지원 입력:
 
-- `location` 또는 `address`: 정확한 주소/지역 문자열
-- `merTpbuzNm`, `genre`, `business_type`: eat.pl 대분류 또는 소분류
-- `merNm`, `merchant_name`: 가맹점명 일부
+- `--location` 또는 `--address`: 정확한 주소/지역 문자열
+- `--mer-tpbuz-nm`, `--genre`, `--business-type`: eat.pl 대분류 또는 소분류
+- `--mer-nm`, `--merchant-name`: 가맹점명 일부
+- `--proxy-base-url`: 선택값, 기본 `${KSKILL_PROXY_BASE_URL:-https://k-skill-proxy.nomadamas.org}`
 
 4. 최대 100건을 받은 뒤 지도 검색 결과와 주소·상호를 대조하고, 요청 조건에 맞는 매장만 남긴다. 존재하지 않는 리뷰·메뉴·주차·영업 여부를 추측하지 않는다.
 5. 표에 넣을 각 매장의 카카오맵 평점을 번들 헬퍼로 조회한다. 가맹점명과 주소는 eat.pl 응답값을 그대로 넘긴다.

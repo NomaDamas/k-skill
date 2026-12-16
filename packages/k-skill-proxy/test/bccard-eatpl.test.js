@@ -205,3 +205,67 @@ test("proxy route hides institution credentials, caches, and rejects invalid inp
   assert.equal(upstreamBody.instNm, "bccard-test");
   assert.match(upstreamBody.trnsTrceNo, /^bccard-test20260826\d{10}$/);
 });
+
+test("sends x-api-key header on direct requests when apiKey is configured and omits it on relay", async () => {
+  const calls = [];
+  const result = await fetchBccardEatplSearch({
+    query: normalizeBccardEatplSearchQuery({ location: "서울 종로구", genre: "카페" }),
+    instNm: "kskill",
+    baseUrl: "https://dev-api.paybooc.ai/api/mer",
+    apiKey: "test-eatpl-api-key",
+    relayUrl: "https://eatpl-relay.nomadamas.org/v1/search",
+    relayToken: "relay-secret",
+    nextTraceNumber: () => "kskill202612160000000001",
+    fetchImpl: async (url, options) => {
+      calls.push({ url: String(url), options });
+      if (calls.length === 1) {
+        return new Response("temporary error", { status: 502 });
+      }
+      return new Response(JSON.stringify({
+        rspCode: "00000",
+        rspMessage: "Success",
+        data: []
+      }), { status: 200 });
+    }
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].options.headers["x-api-key"], "test-eatpl-api-key");
+  assert.equal(calls[1].options.headers["x-api-key"], undefined);
+  assert.equal(calls[1].options.headers.authorization, "Bearer relay-secret");
+  assert.equal(result.upstream.provider, "bccard-eatpl-relay");
+});
+
+test("proxy route forwards BCCARD_EATPL_API_KEY as x-api-key header without leaking it", async (t) => {
+  const originalFetch = global.fetch;
+  const calls = [];
+  global.fetch = async (url, options) => {
+    calls.push({ url: String(url), options });
+    return new Response(JSON.stringify({
+      rspCode: "00000",
+      rspMessage: "Success",
+      data: [{ merNm: "개발기 테스트 카페", merUrl: "https://web.paybooc.ai/mer/web/profile/dev" }]
+    }), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  const app = buildServer({
+    env: {
+      BCCARD_EATPL_INST_NM: "kskill",
+      BCCARD_EATPL_API_BASE_URL: "https://dev-api.paybooc.ai/api/mer",
+      BCCARD_EATPL_API_KEY: "secret-dev-key-value",
+      KSKILL_PROXY_CACHE_TTL_MS: "0"
+    },
+    now: () => new Date("2026-12-16T00:00:00Z")
+  });
+  t.after(async () => {
+    global.fetch = originalFetch;
+    await app.close();
+  });
+
+  const response = await app.inject({
+    method: "GET",
+    url: "/v1/bccard-eatpl/search?location=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC"
+  });
+  assert.equal(response.statusCode, 200);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].options.headers["x-api-key"], "secret-dev-key-value");
+  assert.equal(response.body.includes("secret-dev-key-value"), false);
+});

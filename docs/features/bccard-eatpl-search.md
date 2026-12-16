@@ -19,10 +19,12 @@ description: 장소 주소와 업종 조건으로 eat.pl 잇플의 최근 1개�
 
 ## 프록시 호출
 
+`curl` 대신 번들 Node.js 헬퍼(`scripts/eatpl-search.mjs`)를 통해 `k-skill-proxy`의 `/v1/bccard-eatpl/search`를 호출한다.
+
 ```bash
-curl -fsS --get "${KSKILL_PROXY_BASE_URL:-https://k-skill-proxy.nomadamas.org}/v1/bccard-eatpl/search" \
-  --data-urlencode 'location=서울 중구 을지로30길 20' \
-  --data-urlencode 'merTpbuzNm=카페'
+npx -y @nomadamas/k-skill@0 exec bccard-eatpl-search scripts/eatpl-search.mjs -- \
+  --location '서울 중구 을지로30길 20' \
+  --mer-tpbuz-nm '카페'
 ```
 
 프록시는 `BCCARD_EATPL_INST_NM`을 서버에서만 읽고 `trnsTrceNo`를 자동 생성한다. 운영자는 Cloud Run `k-skill-proxy` 서비스에 기관코드와 승인된 `BCCARD_EATPL_API_BASE_URL`을 등록한다. 사용자는 credentials나 추적번호를 입력하지 않는다.
