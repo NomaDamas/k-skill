@@ -1,5 +1,11 @@
 # k-skill-browser-runtime
 
+## 0.4.1
+
+### Patch Changes
+
+- c41a117: Bump @rhwp/core to ^0.8.7 and raise the playwright-core / rebrowser-playwright peer floors to the versions the packages are now tested against.
+
 ## 0.4.0
 
 ### Minor Changes

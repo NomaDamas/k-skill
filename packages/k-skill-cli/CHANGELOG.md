@@ -1,5 +1,15 @@
 # @nomadamas/k-skill
 
+## 0.12.0
+
+### Minor Changes
+
+- b29827c: `retention-corp/kakao-sync-signup` (MIT) 기반 카카오싱크 간편가입·카카오톡 채널 설정 스킬 `kakao-sync-signup`을 CLI 번들에 추가합니다. 9개 심사·콘솔 레퍼런스와 `precheck.py`, `console-helpers.mjs`, `clean-shot.mjs`, `scan-shots.swift` 헬퍼를 동봉합니다.
+
+### Patch Changes
+
+- 8bfd497: Replace curl invocation in `bccard-eatpl-search` skill instructions with a bundled Node.js `fetch` helper (`scripts/eatpl-search.mjs`) using a dedicated non-curl User-Agent.
+
 ## 0.11.2
 
 ### Patch Changes
