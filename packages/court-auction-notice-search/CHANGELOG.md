@@ -1,5 +1,13 @@
 # court-auction-notice-search
 
+## 0.3.4
+
+### Patch Changes
+
+- c41a117: Bump @rhwp/core to ^0.8.7 and raise the playwright-core / rebrowser-playwright peer floors to the versions the packages are now tested against.
+- Updated dependencies [c41a117]
+  - k-skill-browser-runtime@0.4.1
+
 ## 0.3.3
 
 ### Patch Changes
