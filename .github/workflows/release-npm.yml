@@ -74,11 +74,11 @@ jobs:
       - name: Create npm release PR or publish changed packages
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v1
         with:
-          version: npm run version-packages
-          publish: npm run release:npm
-          commit: "chore: version packages"
-          title: "chore: version packages"
-          createGithubReleases: false
+          version-script: npm run version-packages
+          publish-script: npm run release:npm
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+          create-github-releases: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
