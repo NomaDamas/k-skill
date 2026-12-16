@@ -249,6 +249,7 @@ after the direct path is stable. Store the same random token on Lightsail as
 ```dotenv
 BCCARD_EATPL_INST_NM=<partner-institution-code>
 BCCARD_EATPL_API_BASE_URL=https://api.paybooc.ai/api/mer
+BCCARD_EATPL_API_KEY=<issued-x-api-key-secret>
 BCCARD_EATPL_RELAY_URL=https://eatpl-relay.nomadamas.org/v1/search
 BCCARD_EATPL_RELAY_TOKEN=<same-token-as-lightsail>
 ```
