@@ -140,12 +140,10 @@ npx --yes skills add NomaDamas/k-skill \
 설치되는 각 `SKILL.md`는 스킬 선택에 필요한 frontmatter와 최소 안전 규칙을
 유지하지만, 전체 instruction은 `@nomadamas/k-skill` CLI가 런타임에 조립한다.
 
-```bash
-npx -y @nomadamas/k-skill@0 instruct <skill-name>
-```
-
-스킬 설치 후 CLI를 별도로 설치할 필요는 없다. 에이전트가 `SKILL.md`에 적힌
-명령을 실행하면 `npx`가 호환되는 최신 `0.x` 버전을 가져온다.
+스킬 설치 후 CLI를 별도로 설치할 필요는 없다. 각 `SKILL.md`의 `instruct` 명령은
+생성 시점의 CLI 버전을 정확히 지정한다. 출력은 참고 자료로만 검토하고,
+패키지 설치 등 부수 효과가 있는 작업 전에는 사용자 승인을 받는다.
+업데이트는 사용자가 명시적으로 요청한 경우에만 진행한다.
 
 ```bash
 # 설치된 CLI 버전
