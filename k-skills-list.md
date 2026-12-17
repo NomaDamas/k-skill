@@ -108,7 +108,6 @@
 - **cheap-gas-nearby** — 근처 최저가 주유소 조회
 - **parking-lot-search** — 근처 주차장·공영주차장 조회
 - **seoul-density** — 서울 주요 121개 핫스팟 실시간 혼잡도·인구 현황
-- **hola-poke-yeoksam** — 올라포케 역삼점 메뉴·매장·이벤트 안내
 
 ## 채용 · 창업 · 지원사업
 - **job-posting-match** — 이력서 기반 잡코리아·사람인 공고 검색·적합도 분석

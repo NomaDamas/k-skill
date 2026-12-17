@@ -201,7 +201,6 @@ npx -y @nomadamas/k-skill@0 update
 | --- | --- | --- |
 | [KAMIS 农水畜产品价格查询](docs/features/kamis-food-price.md) | `kamis-food-price` | 查询 KAMIS 官方农水畜产品批发·零售价格及期间比较值（经由代理） |
 | [附近酒吧查询](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | 按当前位置查询带营业状态·菜单·座位·电话号码的附近酒吧 |
-| [Hola Poke (올라포케) 驿三店 Poke](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | Hola Poke 驿三店菜单、门店信息、活动参与流程指引 |
 | [BC 卡 eat.pl 美食店搜索](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | 按地区·车站·街区搜索美食店·餐厅·咖啡馆。基于最近 1 个月支付数据的销售额排名与详情链接 |
 | [HeyYumi (헤이유미) 可预约美食店搜索·餐厅预订](docs/features/heyyumi.md) | `heyyumi` | 一次 Google 登录（无需密钥）即可按地区·菜单·条件搜索餐厅·咖啡馆，发送预订请求并确认门店接受/拒绝，实时咨询空位·等位情况。也可以用外语提问 |
 

@@ -91,7 +91,6 @@ npx --yes skills add NomaDamas/k-skill \
   --skill market-kurly-search \
   --skill olive-young-search \
   --skill korean-cinema-search \
-  --skill hola-poke-yeoksam \
   --skill kakao-bar-nearby \
   --skill zipcode-search \
   --skill delivery-tracking \
