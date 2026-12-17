@@ -6124,6 +6124,32 @@ test("resolveEducationOfficeFromNaturalLanguage maps Seoul office phrases to B10
   assert.equal(b.code, "B10");
 });
 
+test("resolveEducationOfficeFromNaturalLanguage resolves 전남광주통합특별시교육청 suffixes to F10/Q10", () => {
+  const gwangju = resolveEducationOfficeFromNaturalLanguage("전남광주통합특별시교육청(광주)");
+  assert.equal(gwangju.ok, true);
+  assert.equal(gwangju.code, "F10");
+
+  const jeonnam = resolveEducationOfficeFromNaturalLanguage("전남광주통합특별시교육청 (전남)");
+  assert.equal(jeonnam.ok, true);
+  assert.equal(jeonnam.code, "Q10");
+});
+
+test("resolveEducationOfficeFromNaturalLanguage returns ambiguous F10/Q10 for bare 전남광주통합특별시교육청", () => {
+  for (const hint of ["전남광주통합특별시교육청", "전남광주통합교육청"]) {
+    const r = resolveEducationOfficeFromNaturalLanguage(hint);
+    assert.equal(r.ok, false);
+    assert.equal(r.reason, "ambiguous");
+    assert.deepEqual([...r.codes].sort(), ["F10", "Q10"]);
+  }
+});
+
+test("resolveEducationOfficeFromNaturalLanguage keeps legacy 광주/전남 names unchanged", () => {
+  assert.equal(resolveEducationOfficeFromNaturalLanguage("광주광역시교육청").code, "F10");
+  assert.equal(resolveEducationOfficeFromNaturalLanguage("광주").code, "F10");
+  assert.equal(resolveEducationOfficeFromNaturalLanguage("전라남도교육청").code, "Q10");
+  assert.equal(resolveEducationOfficeFromNaturalLanguage("전남").code, "Q10");
+});
+
 test("resolveEducationOfficeFromNaturalLanguage returns ambiguous for 경상", () => {
   const r = resolveEducationOfficeFromNaturalLanguage("경상");
   assert.equal(r.ok, false);
