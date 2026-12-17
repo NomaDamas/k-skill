@@ -22,6 +22,10 @@ from typing import Any, Iterable
 from urllib.parse import urlencode
 
 PINNED_FAST_FLIGHTS = "fast-flights==2.2"
+# fast-flights 2.2 calls primp.Client(impersonate="chrome_126"); newer primp releases dropped that profile.
+PINNED_PRIMP_VERSION = "0.14.0"
+RUNTIME_REQUIREMENTS = (PINNED_FAST_FLIGHTS, f"primp=={PINNED_PRIMP_VERSION}")
+IS_WINDOWS = os.name == "nt"
 CACHE_ROOT = Path.home() / ".cache" / "k-skill" / "flight-ticket-search"
 VENV_DIR = CACHE_ROOT / "venv"
 
@@ -31,7 +35,7 @@ def ensure_runtime() -> None:
     if os.environ.get("FLIGHT_TICKET_SEARCH_BOOTSTRAPPED") == "1":
         return
 
-    py = VENV_DIR / "bin" / "python"
+    py = venv_python_path()
 
     def candidate_python_executables() -> list[str]:
         candidates = [sys.executable]
@@ -63,50 +67,53 @@ def ensure_runtime() -> None:
             + "; ".join(errors)
         )
 
-    def venv_has_fast_flights() -> bool:
+    def venv_has_runtime() -> bool:
         if not py.exists():
             return False
+        check = (
+            "import importlib.metadata as m, fast_flights; "
+            f"assert m.version('primp') == '{PINNED_PRIMP_VERSION}'"
+        )
         return subprocess.run(
-            [str(py), "-c", "import fast_flights"],
+            [str(py), "-c", check],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             check=False,
         ).returncode == 0
 
+    def install_runtime() -> None:
+        subprocess.check_call([str(py), "-m", "ensurepip", "--upgrade"])
+        subprocess.check_call([
+            str(py), "-m", "pip", "install", "--disable-pip-version-check", "-q",
+            *RUNTIME_REQUIREMENTS,
+        ])
+
     if not py.exists():
         create_venv()
 
-    if not venv_has_fast_flights():
+    if not venv_has_runtime():
         try:
-            subprocess.check_call([str(py), "-m", "ensurepip", "--upgrade"])
-            subprocess.check_call([
-                str(py),
-                "-m",
-                "pip",
-                "install",
-                "--disable-pip-version-check",
-                "-q",
-                PINNED_FAST_FLIGHTS,
-            ])
+            install_runtime()
         except (OSError, subprocess.CalledProcessError):
             # Recover from interrupted or pip-less cache venvs before surfacing a hard failure.
             shutil.rmtree(VENV_DIR, ignore_errors=True)
             create_venv()
-            subprocess.check_call([str(py), "-m", "ensurepip", "--upgrade"])
-            subprocess.check_call([
-                str(py),
-                "-m",
-                "pip",
-                "install",
-                "--disable-pip-version-check",
-                "-q",
-                PINNED_FAST_FLIGHTS,
-            ])
-
+            install_runtime()
 
     env = os.environ.copy()
     env["FLIGHT_TICKET_SEARCH_BOOTSTRAPPED"] = "1"
-    os.execve(str(py), [str(py), __file__, *sys.argv[1:]], env)
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    child_argv = [str(py), __file__, *sys.argv[1:]]
+    if IS_WINDOWS:
+        # os.execve on Windows spawns a detached process and drops the exit code.
+        sys.exit(subprocess.run(child_argv, env=env, check=False).returncode)
+    os.execve(str(py), child_argv, env)
+
+
+def venv_python_path() -> Path:
+    if IS_WINDOWS:
+        return VENV_DIR / "Scripts" / "python.exe"
+    return VENV_DIR / "bin" / "python"
 
 
 def parse_date(s: str) -> date:
