@@ -114,13 +114,13 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `library-book-search` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
 | `localdata-business-status` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `lotto-results` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
+| `macro-morning-briefing` | `lookup` | 공개 시장 데이터를 관측일·출처와 함께 조회하고, 미확인·지연 수치는 본문에서 제외 |
 | `market-event-impact` | `lookup` | 사건의 공식 발표·당시 보도·확정 가격을 대조하고, 교차자산 영향과 근거등급을 한국어로 설명 |
 | `market-kurly-search` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `mfds-drug-safety` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `mfds-food-safety` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `myrealtrip-search` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
 | `mofa-travel-safety` | `lookup` | 외교부 국가·지역별 공식 여행경보 조회 완료 |
-| `multi-asset-morning-briefing` | `lookup` | 공개 시장 데이터를 관측일·출처와 함께 조회하고, 미확인·지연 수치는 본문에서 제외 |
 | `naming-house` | `local` | 요청 산출물을 로컬에서 실제 생성·변환·정리 |
 | `national-pension-workplace` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `naver-ad-performance` | `account` | 지원되는 계정 작업 수행 → 비가역 변경 직전 `clarify` |

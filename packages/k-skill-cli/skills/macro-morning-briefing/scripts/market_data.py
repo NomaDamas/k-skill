@@ -28,7 +28,7 @@ TIMEOUT_HINT = (
     "네트워크가 느리거나 차단된 환경일 수 있습니다. --timeout을 늘리거나, "
     "확보 실패로 처리하고 해당 자산군을 본문에서 빼세요."
 )
-USER_AGENT = "multi-asset-morning-briefing/1.0 (+https://github.com/NomaDamas/k-skill)"
+USER_AGENT = "macro-morning-briefing/1.0 (+https://github.com/NomaDamas/k-skill)"
 
 TREASURY_URL = (
     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"

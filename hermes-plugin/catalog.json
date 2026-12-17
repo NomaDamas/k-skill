@@ -1370,6 +1370,19 @@
     ]
   },
   {
+    "name": "macro-morning-briefing",
+    "description": "글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로를 연결해 근거 링크가 있는 7개 섹션의 멀티에셋 모닝 브리핑을 작성한다. Use when the user asks 모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 또는 기존 브리핑 검수. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 투자 권유·매매 판단.",
+    "category": "finance",
+    "profiles": [
+      "lookup",
+      "browser"
+    ],
+    "triggers": [
+      "모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 작성",
+      "기존 브리핑의 숫자·세션·출처·인과관계 검수"
+    ]
+  },
+  {
     "name": "market-event-impact",
     "description": "GS Quant의 event_study·event_impact_analysis·CalendarAlignment 구조에서 영감을 받아, 정례 발표와 비정형 사건의 핵심 변화 및 시장 해석을 공식자료·당시 보도·검증 가격으로 정리한다. 교차자산 전달경로를 살피고 이벤트 스터디는 보조 증거로 제시하며, 유사사례와 다음 촉매를 한국어로 설명한다. Use for named market-moving events. Not for live quotes, forecasts, or investment advice.",
     "category": "finance",
@@ -1433,19 +1446,6 @@
       "lookup"
     ],
     "triggers": []
-  },
-  {
-    "name": "multi-asset-morning-briefing",
-    "description": "글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로를 연결해 근거 링크가 있는 7개 섹션의 멀티에셋 모닝 브리핑을 작성한다. Use when the user asks 모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 또는 기존 브리핑 검수. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 투자 권유·매매 판단.",
-    "category": "finance",
-    "profiles": [
-      "lookup",
-      "browser"
-    ],
-    "triggers": [
-      "모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 작성",
-      "기존 브리핑의 숫자·세션·출처·인과관계 검수"
-    ]
   },
   {
     "name": "myrealtrip-search",

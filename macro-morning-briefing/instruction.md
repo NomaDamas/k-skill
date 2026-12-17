@@ -16,7 +16,7 @@
 `briefing-date`는 서울 기준 브리핑 날짜다. 미국 오버나잇과 한국 전일은 같은 달력 날짜라고 가정하지 않는다.
 
 ```bash
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- snapshot --briefing-date 2026-09-17
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- snapshot --briefing-date 2026-09-17
 ```
 
 `sessions.us_overnight`는 Cboe VIX 관측일, `sessions.korea_previous`는 ECOS KOSPI 관측일로 독립 확인한다. 한 원천이 실패하면 다른 시장의 결과는 유지하고 해당 세션만 `null`로 둔다. 브리핑 시점 이후 관측값, 장중 값, 다음 거래일 값은 사용하지 않는다.
@@ -24,9 +24,9 @@ npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_dat
 개별 공식 원천을 다시 확인할 때:
 
 ```bash
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- yields --last 5 --session 2026-09-16
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- cboe-vix --last 5 --session 2026-09-16
-npx -y @nomadamas/k-skill@0 exec multi-asset-morning-briefing scripts/market_data.py -- ecb-fx --last 5 --session 2026-09-16
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- yields --last 5 --session 2026-09-16
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- cboe-vix --last 5 --session 2026-09-16
+npx -y @nomadamas/k-skill@0 exec macro-morning-briefing scripts/market_data.py -- ecb-fx --last 5 --session 2026-09-16
 ```
 
 helper의 `observed`, `session`, `basis`, `unit`, `stale`, `warnings`, `failures`를 확인한다. `stale: true`인 값은 목표 세션 값으로 쓰지 않는다.
@@ -74,7 +74,7 @@ Investing.com HTML 자동 파싱을 사용하지 않는다. 브리핑일부터 �
 세부 산술·단위·문체 검수 규칙은 필요할 때 읽는다.
 
 ```bash
-npx -y @nomadamas/k-skill@0 read multi-asset-morning-briefing references/format-rules.md
+npx -y @nomadamas/k-skill@0 read macro-morning-briefing references/format-rules.md
 ```
 
 ## Output contract
