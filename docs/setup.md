@@ -74,6 +74,8 @@ ASK 서울 기상 위험 시간대 조회는 기본 hosted proxy를 사용하므
 
 KOMSA MTIS 연안여객선 정보 조회는 기본 hosted proxy를 사용하므로 일반 사용자는 키가 필요 없다. self-host proxy 운영자만 KOMSA MTIS 포털에서 발급받은 키를 서버 `.env`에 `KOMSA_MTIS_API_KEY=...`로 설정한다(호환 변수명: `KSKILL_KOMSA_MTIS_API_KEY`). 키를 클라이언트 요청의 `serviceKey`, URL, CLI 인자에 넣지 않는다.
 
+매크로 주간 브리핑(`macro-weekly-briefing`)은 기본 `sample` 키로 로그인·API 키 없이 한국은행 ECOS 공개 API를 호출하므로 일반 사용자는 키가 필요 없다. 개인 ECOS 인증키로 안정적인 쿼터가 필요할 때만 선택적으로 `KSKILL_BOK_ECOS_API_KEY`를 설정한다.
+
 ## 브라우저 런타임
 
 돌쇠에서는 내장 browser tool의 CloakBrowser를 최우선으로 쓴다. 내장 tool이 CloakBrowser를 제공하거나 `CLOAKBROWSER_PEEK_TOKEN`이 있으면 `k-skill-browser-runtime`보다 먼저 사용한다.
@@ -136,6 +138,7 @@ bash scripts/check-setup.sh
 | 전기차 충전소 위치·상태 조회 | 사용자 시크릿 불필요 (기본 hosted proxy 사용; `--direct` 때만 `KSKILL_EV_CHARGER_API_KEY` 또는 `DATA_GO_KR_API_KEY`, 데이터셋 `15076352` 별도 활용신청) |
 | 건축물대장 표제부 조회 | 사용자 시크릿 불필요 (기본 hosted proxy 사용; `--direct` 때만 `KSKILL_BUILDING_REGISTER_API_KEY` 또는 `DATA_GO_KR_API_KEY`, 데이터셋 `15134735` 별도 활용신청) |
 | KERIS/RISS 학술자료 검색 | 사용자 본인 `KSKILL_RISS_API_KEY`(호환 `RISS_API_KEY`) 필요; RISS 검색 API는 비영리 기관/대학 전용 키로 직접 호출, proxy 미사용 |
+| 매크로 주간 브리핑 | 사용자 시크릿 불필요 (기본 ECOS `sample` 키 사용; 선택적으로 `KSKILL_BOK_ECOS_API_KEY` 설정 가능) |
 
 ## 다음에 볼 문서
 
