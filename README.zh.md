@@ -140,7 +140,7 @@ npx -y @nomadamas/k-skill@0 update
 | [不当投标制裁企业查询](docs/features/g2b-sanctioned-supplier.md) | `g2b-sanctioned-supplier` | 按营业执照号码查询国家集市不当投标制裁（查询时点有效的制裁）（公共数据门户 API，经由代理） |
 | [国防电子采购公告查询](docs/features/d2b-notice-search.md) | `d2b-notice-search` | 优先通过 Aside Browser 查询国防电子采购系统(D2B)公开招标公告页面，并按公告名称·公告区分·日期·G2B 公告编号·订货机构条件检索 |
 | [S2B 学校集市公告查询](docs/features/s2b-notice-search.md) | `s2b-notice-search` | 优先通过浏览器查询 S2B 学校集市公开客户公告/报价请求页面，并解析列表·详情 HTML fixture |
-| [Boim (보임) 企业·招标查找](docs/features/boim-business-search.md) | `boim-business-search` | 按地区×行业·商号查询全国企业，按品名查询有公共采购业绩的企业，按词语一次性查询进行中的公共机构招标公告（国家集市·国防电子采购·LH·韩国水资源公社·누리장터）（Boim 公开搜索，无需认证） |
+| [Boim (보임) 企业查找](docs/features/boim-business-search.md) | `boim-business-search` | 按地区×行业·商号查询全国企业、商家自行登记的企业卡片，以及传统市场·集日（Boim 公开搜索，无需认证） |
 | [电动汽车补贴现状查询](docs/features/ev-subsidy-status.md) | `ev-subsidy-status` | 查询各地方自治团体的电动汽车民间公告·受理·出库·出库剩余数量及按车型的补贴 |
 
 ### 🧑‍💼 招聘·就业
