@@ -27,7 +27,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -72,7 +72,7 @@ jobs:
           fi
 
       - name: Create npm release PR or publish changed packages
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v1
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v1
         with:
           version-script: npm run version-packages
           publish-script: npm run release:npm
