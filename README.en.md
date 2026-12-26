@@ -60,7 +60,7 @@ If k-skill connects your agent to **Korean services**, the two below connect it 
 
 ## What Can It Do
 
-We've divided a total of 136 skills into categories by area of Korean daily life. Each area is organized in its own table below.
+We've divided a total of 137 skills into categories by area of Korean daily life. Each area is organized in its own table below.
 
 ### 🚉 Mobility, Transit & Travel
 
