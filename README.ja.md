@@ -165,7 +165,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [国家データ処KOSIS統計照会](docs/features/kosis-stats.md) | `kosis-stats` | 国家データ処が運営するKOSIS（国家統計ポータル）Open APIで、統計表の検索・メタ・データ・大容量資料を照会します（照会専用） |
 | [韓国銀行ECOS経済統計照会](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | 韓国銀行ECOS Open APIで、政策金利・為替レート・消費者物価指数・通貨量の時系列と100大核心指標を照会します |
 | [韓米国債市場の分析](docs/features/government-bond-analysis.md) | `government-bond-analysis` | 韓国・米国の国債金利とカーブの変化、同一観測日の10年金利差、公式入札・金融政策スケジュールを検証し、固定された形式で整理します |
-| [マルチアセット・モーニングブリーフィング](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | 米国・韓国の直近に終了したセッションを独立して確認し、グローバル株式・金利・FX・コモディティ・ボラティリティと韓国への伝播経路、今後5営業日のスケジュールを根拠リンク付きの7セクションで作成します（ログイン・APIキー不要） |
+| [マルチアセット・モーニングブリーフィング](docs/features/macro-morning-briefing.md) | `macro-morning-briefing` | 米国・韓国の直近に終了したセッションを独立して確認し、グローバル株式・金利・FX・コモディティ・ボラティリティと韓国への伝播経路、今後5営業日のスケジュールを根拠リンク付きの7セクションで作成します（ログイン・APIキー不要） |
 | [事象別の市場反応リサーチ](docs/features/market-event-impact.md) | `market-event-impact` | GS Quantの event_study・event_impact_analysis・CalendarAlignment 構造に着想を得て、定例・非定型の事象の核心的な変化と市場解釈、クロスアセットの伝播経路を調査し、イベントスタディは補助証拠として提示しつつ、類似事例・次のカタリストまで整理します（ログイン・APIキー不要） |
 
 ### 💊 健康・医療
