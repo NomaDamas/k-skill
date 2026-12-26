@@ -177,8 +177,6 @@
 - Lotte Cinema theaters API: https://mcp.aka.page/api/lottecinema/theaters
 - Lotte Cinema movies API: https://mcp.aka.page/api/lottecinema/movies
 - Lotte Cinema seats API: https://mcp.aka.page/api/lottecinema/seats
-- hola-poke-yeoksam reference repo: https://github.com/mnspkm/hola-poke-yeoksam-skill
-- hola-poke-yeoksam remote MCP endpoint: https://hola-poke-yeoksam-skill.onrender.com/mcp
 - Coupang Partners Open API HMAC signature documentation: https://developers.coupangcorp.com/hc/en-us/articles/360033461914-Creating-HMAC-Signature
 - 오늘의집 오늘의딜 공개 페이지: https://ohou.se/commerces/today_deals
 - 오늘의집 오늘의딜 canonical/OG URL: https://store.ohou.se/today_deals
