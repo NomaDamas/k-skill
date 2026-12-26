@@ -105,6 +105,7 @@
     "./localdata-business-status",
     "./lotto-results",
     "./macro-morning-briefing",
+    "./macro-weekly-briefing",
     "./market-event-impact",
     "./market-kurly-search",
     "./mfds-drug-safety",
