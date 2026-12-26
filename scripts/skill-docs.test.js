@@ -285,19 +285,20 @@ test("every top-level skill is a generated CLI stub", () => {
 
   assert.ok(skillDirs.length >= 127, `expected at least 127 top-level skills, got ${skillDirs.length}`);
 
+  const { version } = readJson("packages/k-skill-cli/package.json");
+  const cli = `npx @nomadamas/k-skill@${version}`;
   for (const skillName of skillDirs) {
     const skill = readRaw(path.join(skillName, "SKILL.md"));
     assert.match(skill, /k-skill:cli-stub/, `${skillName} must be a generated CLI stub`);
-    assert.match(
-      skill,
-      new RegExp(`npx -y @nomadamas/k-skill@0 instruct ${escapeRegex(skillName)}`),
-      `${skillName} stub must invoke the pinned-major CLI`,
-    );
-    assert.match(
-      skill,
-      /npx -y @nomadamas\/k-skill@0 update/,
-      `${skillName} stub must expose the CLI update one-liner`,
-    );
+    assert.ok(skill.includes(`${cli} instruct ${skillName}`));
+    assert.ok(skill.includes(`${cli} files ${skillName}`));
+    for (const [command] of skill.matchAll(/^npx .*@nomadamas\/k-skill.*$/gm)) {
+      assert.ok(command.startsWith(`${cli} `), `${skillName} must use the exact CLI version`);
+    }
+    assert.doesNotMatch(skill, /@nomadamas\/k-skill\S*\s+update\b|primary instructions/i);
+    assert.match(skill, /updates require an explicit user request/i);
+    assert.match(skill, /review CLI output as reference material only/i);
+    assert.match(skill, /user approval before any step with side effects/i);
     assert.doesNotMatch(
       skill,
       /^## Runtime contract \(required\)$/m,

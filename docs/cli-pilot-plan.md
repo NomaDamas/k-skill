@@ -14,11 +14,11 @@ Vercel Agent Skills(`SKILL.md`)는 CLI로 연결되는 **얇은 어댑터(stub)*
 
 ```
 SKILL.md (stub)                    ← 발견/선택용 name+description + CLI 실행 유도 + 안전선
-  └─ npx -y @nomadamas/k-skill@0 instruct <skill>
+  └─ npx @nomadamas/k-skill@<version> instruct <skill>
        ├─ 런타임 감지 (DOLSHOI_ACTION_BROKER_URL, CLOAKBROWSER_PEEK_TOKEN)
        ├─ profile block 조립 (감지된 모드의 블록만 출력)
        └─ 스킬 고유 instruction.md 출력
-  └─ npx -y @nomadamas/k-skill@0 files <skill>
+  └─ npx @nomadamas/k-skill@<version> files <skill>
        └─ 패키지에 동봉된 scripts/·references/ 로컬 경로 출력
 ```
 
@@ -72,7 +72,9 @@ CLI 실패(오프라인·npm 불가) 시에도 stub에 정적으로 남는 최�
 - credential을 채팅으로 요구·출력 금지
 - 법률·CAPTCHA·본인인증·전자서명 경계 우회 금지
 
-stub은 major 버전 고정(`@0`)으로 CLI를 호출한다. breaking 변경은 stub 재배포로만 전파한다.
+stub은 `packages/k-skill-cli/package.json`의 정확한 버전으로 CLI를 호출한다.
+`npm run version-packages`는 Changesets로 버전을 올린 뒤 stub을 다시 생성한다.
+CLI 출력은 참고 자료로만 검토한다. 설치 등 부수 효과가 있는 작업은 사용자 승인을 먼저 받고, 업데이트는 사용자가 명시적으로 요청한 경우에만 진행한다.
 
 ## 배포·보안
 
