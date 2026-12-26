@@ -1,5 +1,23 @@
 # @nomadamas/k-skill
 
+## 0.13.0
+
+### Minor Changes
+
+- 24ddfb5: 공모아뷰(gongmoaview.com) 공식 원격 MCP 서버를 인증 없이 직접 호출해 접수 중인 공모전·대외활동·교육 공고를 조건으로 검색하고 공고 한 건을 조회하는 `gongmoaview-contests` 스킬을 추가합니다.
+- 0489728: 미국·한국 거래 캘린더별로 주간 완료 세션을 독립 판별해 글로벌 금리·증시·FX·원자재·한국 시장과 차주 경제 일정을 6개 고정 섹션과 참고 출처로 정리하는 `macro-weekly-briefing` 스킬과 `weekly_market_data.py` 헬퍼를 CLI 번들에 추가합니다.
+- b73d7b8: `multi-asset-morning-briefing` 스킬 ID를 `macro-morning-briefing`으로 변경합니다. 조회 범위·워크플로·출력 형식은 그대로 유지합니다.
+
+### Patch Changes
+
+- 3ccb9af: boim-business-search: 보임이 2026-12-16에 입찰 공고와 조달 실적 업체 카드를 종료해, 스킬 설명·예시·응답 구조를 현재 기능(전국 업체, 직접 등록한 업체 카드, 전통시장·장날) 기준으로 고쳤다.
+- 8c3de58: 부트페이 알림톡 발송 스킬(`bootpay-alimtalk`)을 추가한다. 공식·자체 템플릿 조회, 필수 변수·발송 제외·예약 시각 검사 미리보기, 승인 후 단건·벌크 발송과 결과 조회를 로컬 BYOK 방식으로 처리한다.
+- d50495a: `daangn-realty-search`가 2026-11 당근부동산 지도 페이지의 TanStack Router SSR 스트림(`$tsr`)에서 매물을 다시 읽습니다(구 `window.RELAY_STORE`는 fallback). `tradePrice`를 거래유형별 보증금·매매가로 매핑하고, 용도·거래·직거래 필터를 경로 slug로 서버에 넘기며, `가양1동`·`등촌1동` 같은 행정동 이름을 법정동으로 바꿔 서울 우선으로 해석합니다.
+- 236df88: `flight-ticket-search` 런타임 부트스트랩이 Windows에서 동작하도록 고칩니다. venv 인터프리터를 Windows에서는 `Scripts/python.exe`로 찾고, `os.execve` 대신 하위 프로세스로 재실행해 종료 코드를 전달합니다. 또 최신 `primp`가 `fast-flights==2.2`의 `impersonate="chrome_126"`을 거부해 모든 OS에서 검색이 `Invalid impersonate` 오류로 실패하던 문제를 `primp==0.14.0` 고정으로 막고, 버전이 다른 기존 캐시 venv는 자동으로 다시 맞춥니다.
+- 2a9985b: `k-schoollunch-menu` 에 전남광주통합특별시교육청(나이스 F10·Q10 분리) 조회 안내를 추가하고, 프록시가 통합 명칭을 `(광주)`/`(전남)` 접미사로 F10/Q10에 매핑하며 괄호 없는 통합 명칭은 `ambiguous_education_office`로 안내합니다.
+- f8b3d91: `nts-business-registration` 안내에 개업일·업력 조회 한계를 명시합니다. 상태조회 응답에는 개업일(`start_dt`)이 없고 진위확인은 이미 아는 개업일을 검증만 한다는 점, 법인 설립일·국민연금 사업장 적용일·LOCALDATA 인허가일자는 사업자등록 개업일과 다른 날짜라는 점, 민간 집계 사이트를 자동 fallback으로 쓰지 않는다는 점을 안내합니다.
+- b565940: Remove the `hola-poke-yeoksam` skill and its bundled CLI assets. The upstream service ended on 2026-10-11 (remote MCP server and event entry are no longer operated), so the skill no longer asks users for a phone number to enter the event.
+
 ## 0.12.0
 
 ### Minor Changes
