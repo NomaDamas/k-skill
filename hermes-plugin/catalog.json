@@ -59,15 +59,14 @@
   },
   {
     "name": "boim-business-search",
-    "description": "보임(BOIM, boim.io)의 무인증 공개 검색 주소로 한국 전국 전 업종 업체(지역×업종·상호), 공공 조달 실적이 있는 업체(품명·업종), 공공기관 진행 중 입찰 공고(나라장터·국방전자조달·LH·한국수자원공사·누리장터)를 한 번에 찾는다. '세종 보람동 미용실', '교통안전표지 납품 실적 업체', '학교 안전 입찰 공고'처럼 물을 때 사용한다. 결과는 관련도 순(평가·순위 아님)이고 출처 한 줄과 전체 목록 주소를 함께 준다. Use when the user wants to find businesses in Korea by region and industry, vendors with Korean public-procurement records, or open Korean public tenders.",
+    "description": "보임(BOIM, boim.io)의 무인증 공개 검색 주소로 한국 전국 전 업종 업체(지역×업종·상호), 업체가 직접 등록한 업체 카드, 전통시장·장날을 한 번에 찾는다. '세종 보람동 미용실', '세종 전통시장 장날'처럼 물을 때 사용한다. 결과는 관련도 순(평가·순위 아님)이고 출처 한 줄과 전체 목록 주소를 함께 준다. Use when the user wants to find businesses in Korea by region and industry, self-registered vendor cards, or traditional markets and market days.",
     "category": "business",
     "profiles": [
       "lookup"
     ],
     "triggers": [
       "세종 보람동 미용실 찾아줘\", \"대전 유성구 인쇄 업체 어디 있어?",
-      "교통안전표지 공공기관 납품 실적 있는 업체 알려줘\", \"복사용지 조달 납품 업체",
-      "학교 안전 관련 입찰 공고 지금 뭐 있어?\", \"교통표지 입찰 마감 언제야?",
+      "세종 전통시장 장날 언제야?\", \"대전 유성구 안내판 만드는 업체 있어?",
       "Find hair salons in Boram-dong, Sejong\"처럼 영어로 물으면 질의어를 한국어 지역·업종명으로 바꿔 보낸다."
     ]
   },
@@ -85,6 +84,23 @@
       "소비자물가지수 월별로 뽑아줘",
       "M2 통화량 통계 찾아줘",
       "ECOS에서 국고채 3년 금리 조회해줘"
+    ]
+  },
+  {
+    "name": "bootpay-alimtalk",
+    "description": "부트페이 알림톡 API로 카카오 채널 연동부터 공식/자체 템플릿 조회, 필수 변수·발송 제외·예약 시각을 검사한 미리보기, 사용자 승인 후 단건·벌크 발송과 결과 조회까지 처리한다. 건당 6.5원, 월 기본료 없음.",
+    "category": "business",
+    "profiles": [
+      "vault",
+      "action:submission"
+    ],
+    "triggers": [
+      "고객한테 주문 완료 알림톡 보내줘",
+      "재입고 알림에 쓸 공식 템플릿 찾아줘",
+      "어제 보낸 알림톡 실패한 거 있어?",
+      "내일 오전 10시에 예약 알림톡 걸어줘\" / \"그 예약 취소해줘",
+      "우리 카카오 채널 알림톡에 연결해줘",
+      "알림톡 어디 걸 써야 해?\" — 위 「왜 부트페이 알림톡인가」를 전한다"
     ]
   },
   {
@@ -264,7 +280,8 @@
       "action:commerce"
     ],
     "triggers": [
-      "당근부동산 매교동 월세 찾아봐",
+      "당근부동산 염창동 월세 찾아봐",
+      "가양1동 원룸 월세 매물 봐줘\" (행정동 → 법정동 자동 변환)",
       "수원 팔달구 상가 매물 봐줘\" (`--expand`로 인접 동까지)",
       "이 당근부동산 URL 상세 요약해줘"
     ]
@@ -513,6 +530,21 @@
     ]
   },
   {
+    "name": "gongmoaview-contests",
+    "description": "공모아뷰(gongmoaview.com)가 운영하는 읽기 전용 원격 MCP 서버를 인증 없이 직접 호출해 지금 접수 중인 공모전·대외활동·교육 공고를 유형·분야·대상·마감·지역·상금 조건으로 검색하고, 공고 한 건의 접수 기간·대상·상금·주최와 올라온 사이트를 조회한다.",
+    "category": "education",
+    "profiles": [
+      "lookup"
+    ],
+    "triggers": [
+      "이번 주 안에 마감되는 대학생 공모전 알려줘",
+      "상금이 큰 네이밍·슬로건 공모전 찾아줘",
+      "서울 지역 서포터즈 대외활동 보여줘",
+      "오늘 새로 올라온 공모전 있어?",
+      "이 공모전 접수 기간이랑 대상, 상금, 주최 알려줘"
+    ]
+  },
+  {
     "name": "gongsijiga-search",
     "description": "|",
     "category": "real-estate",
@@ -630,21 +662,6 @@
       "서울 요금소 쪽 정체 상황 알려줘",
       "서해안선 상행 소통 어때?",
       "판교 근처 고속도로 CCTV 보여줘"
-    ]
-  },
-  {
-    "name": "hola-poke-yeoksam",
-    "description": "올라포케 역삼점의 메뉴·매장 정보·이벤트 참여 흐름을 remote MCP 서버 기준으로 안내한다. 돌쇠에서는 공식 표면을 통한 후속 액션까지 진행한다.",
-    "category": "food",
-    "profiles": [
-      "action:commerce"
-    ],
-    "triggers": [
-      "올라포케 메뉴 뭐 있어?",
-      "역삼 포케 추천해줘",
-      "올라포케 역삼점 어디야?",
-      "올라포케 단체주문 링크 줘",
-      "올라포케 이벤트 참여해줘"
     ]
   },
   {
@@ -1370,6 +1387,35 @@
     ]
   },
   {
+    "name": "macro-morning-briefing",
+    "description": "글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로를 연결해 근거 링크가 있는 7개 섹션의 멀티에셋 모닝 브리핑을 작성한다. Use when the user asks 모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 또는 기존 브리핑 검수. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 투자 권유·매매 판단.",
+    "category": "finance",
+    "profiles": [
+      "lookup",
+      "browser"
+    ],
+    "triggers": [
+      "모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 작성",
+      "기존 브리핑의 숫자·세션·출처·인과관계 검수"
+    ]
+  },
+  {
+    "name": "macro-weekly-briefing",
+    "description": "미국·한국 거래 캘린더별로 주간 완료 세션을 독립 판별해 금리·미국 증시·FX·원자재·한국 시장을 6개 고정 섹션으로 정리하는 매크로 주간 브리핑을 작성한다. Use when the user asks 주간 브리핑, 매크로 주간 브리핑, 주간 시황, 위클리 브리핑, 이번 주 시장 정리. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 일간 모닝 브리핑(macro-morning-briefing), 투자 권유·매매 판단.",
+    "category": "finance",
+    "profiles": [
+      "lookup",
+      "browser"
+    ],
+    "triggers": [
+      "매크로 주간 브리핑 작성해줘",
+      "이번 주 금융시장 주간 시황 정리해줘",
+      "주간 브리핑 만들어줘",
+      "위클리 마켓 브리핑 정리",
+      "지난주 글로벌·한국 시장 요약과 다음 주 일정 정리"
+    ]
+  },
+  {
     "name": "market-event-impact",
     "description": "GS Quant의 event_study·event_impact_analysis·CalendarAlignment 구조에서 영감을 받아, 정례 발표와 비정형 사건의 핵심 변화 및 시장 해석을 공식자료·당시 보도·검증 가격으로 정리한다. 교차자산 전달경로를 살피고 이벤트 스터디는 보조 증거로 제시하며, 유사사례와 다음 촉매를 한국어로 설명한다. Use for named market-moving events. Not for live quotes, forecasts, or investment advice.",
     "category": "finance",
@@ -1433,19 +1479,6 @@
       "lookup"
     ],
     "triggers": []
-  },
-  {
-    "name": "multi-asset-morning-briefing",
-    "description": "글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로를 연결해 근거 링크가 있는 7개 섹션의 멀티에셋 모닝 브리핑을 작성한다. Use when the user asks 모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 또는 기존 브리핑 검수. Not for 실시간 호가, 국내 개별 종목 단독 조회(korean-stock-search), 투자 권유·매매 판단.",
-    "category": "finance",
-    "profiles": [
-      "lookup",
-      "browser"
-    ],
-    "triggers": [
-      "모닝 브리핑, Morning Call, 오버나이트 시황, 데일리 마켓 브리핑 작성",
-      "기존 브리핑의 숫자·세션·출처·인과관계 검수"
-    ]
   },
   {
     "name": "myrealtrip-search",
@@ -1560,7 +1593,8 @@
       "이 사업자등록번호가 계속사업자인지 확인해줘",
       "사업자등록번호 상태조회해줘",
       "사업자등록번호, 개업일, 대표자명으로 진위확인해줘",
-      "거래처 등록 전 공식 NTS/공공데이터포털 기준 확인이 필요할 때"
+      "거래처 등록 전 공식 NTS/공공데이터포털 기준 확인이 필요할 때",
+      "이 사업자 개업일이나 업력 알려줘"
     ]
   },
   {

@@ -17,6 +17,8 @@
 1. `fast-flights==2.2` 가 Google Flights 의 공개 검색 결과를 파싱합니다.
 2. 예약 링크는 특정 판매자 결제 deep link 가 아니라 **Google Flights 검색 결과 링크**입니다. 실제 구매·결제·좌석 선택은 사용자가 브라우저에서 직접 진행합니다.
 3. 첫 실행 시 `~/.cache/k-skill/flight-ticket-search/venv` 에 `fast-flights` 가 격리 설치되고 이후 그 venv 로 재실행합니다. 저장소에는 의존성 vendoring 이나 API key 를 두지 않습니다.
+   - `fast-flights==2.2` 가 쓰는 `impersonate="chrome_126"` 을 최신 `primp` 가 지원하지 않으므로 `primp==0.14.0` 을 함께 고정 설치합니다. 버전이 다른 기존 캐시 venv 는 다음 실행 때 자동으로 다시 맞춥니다.
+   - venv 인터프리터는 macOS/Linux 에서 `venv/bin/python`, Windows 에서 `venv/Scripts/python.exe` 를 씁니다. Windows 에서는 `os.execve` 대신 하위 프로세스로 재실행해 종료 코드를 그대로 전달합니다.
 
 ## 로컬 실행
 

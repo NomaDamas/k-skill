@@ -61,7 +61,7 @@ npx -y @nomadamas/k-skill@0 update
 
 ## 能做些什么
 
-共 134 个技能，按韩国实际生活领域分类整理。每个领域都汇总在下方各自的表格中。
+共 137 个技能，按韩国实际生活领域分类整理。每个领域都汇总在下方各自的表格中。
 
 ### 🚉 出行·交通·旅行
 
@@ -126,6 +126,7 @@ npx -y @nomadamas/k-skill@0 update
 | [许可营业状态查询](docs/features/localdata-business-status.md) | `localdata-business-status` | 按商号+市郡区查询社区商户（208 个行业）的营业/停业/歇业·经营年限·地址（LOCALDATA 无需认证） |
 | [长寿店铺雷达](docs/features/store-longevity-radar.md) | `store-longevity-radar` | 利用商圈（商业圈）信息公开文件（无需认证）抽取行业·商号关键词的全部店铺，并与历史快照通过商号+坐标匹配，提取长寿店铺 |
 | [韩国企业账簿自动化](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | 基于 `kimlawtech/korean-jangbu-for` 的银行卡·银行·收据·税务发票输入 → 生成标准交易明细·会计科目·交付税务师的 CSV·经营报告的薄封装 |
+| [Bootpay (부트페이) 알림톡发送](docs/features/bootpay-alimtalk.md) | `bootpay-alimtalk` | 通过 Bootpay 알림톡 API（每条 6.5 韩元、无月费）从 Kakao 频道对接到查询官方·自定义模板，检查必填变量·退订名单·预约时间并预览，经批准后以本地 BYOK 方式单发·群发并查询结果 |
 | [Popbill (팝빌) 业务 API](docs/features/popbill.md) | `popbill` | 以本地 BYOK 方式调用 Popbill 电子税务发票·电子明细单·现金收据·短信·KakaoTalk·传真·停歇业/企业信息·账户查询·Hometax 采集 |
 | [Naver 搜索广告成效查询](docs/features/naver-ad-performance.md) | `naver-ad-performance` | 查询 Naver 搜索广告系列/广告组/关键词的展示数·点击数·广告费·CTR·CPC·转化数，以及相关关键词·月搜索量工具（只读，仅限本地运行） |
 | [Kakao Sync 一键注册配置](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | 在 Kakao Developers 控制台与 Kakao Business 中配置 Kakao Sync（카카오싱크）一键注册、KakaoTalk 频道关联与同意项审核，并提供 `precheck.py` 预检与敏感信息打码截图工具 |
@@ -140,7 +141,7 @@ npx -y @nomadamas/k-skill@0 update
 | [不当投标制裁企业查询](docs/features/g2b-sanctioned-supplier.md) | `g2b-sanctioned-supplier` | 按营业执照号码查询国家集市不当投标制裁（查询时点有效的制裁）（公共数据门户 API，经由代理） |
 | [国防电子采购公告查询](docs/features/d2b-notice-search.md) | `d2b-notice-search` | 优先通过 Aside Browser 查询国防电子采购系统(D2B)公开招标公告页面，并按公告名称·公告区分·日期·G2B 公告编号·订货机构条件检索 |
 | [S2B 学校集市公告查询](docs/features/s2b-notice-search.md) | `s2b-notice-search` | 优先通过浏览器查询 S2B 学校集市公开客户公告/报价请求页面，并解析列表·详情 HTML fixture |
-| [Boim (보임) 企业·招标查找](docs/features/boim-business-search.md) | `boim-business-search` | 按地区×行业·商号查询全国企业，按品名查询有公共采购业绩的企业，按词语一次性查询进行中的公共机构招标公告（国家集市·国防电子采购·LH·韩国水资源公社·누리장터）（Boim 公开搜索，无需认证） |
+| [Boim (보임) 企业查找](docs/features/boim-business-search.md) | `boim-business-search` | 按地区×行业·商号查询全国企业、商家自行登记的企业卡片，以及传统市场·集日（Boim 公开搜索，无需认证） |
 | [电动汽车补贴现状查询](docs/features/ev-subsidy-status.md) | `ev-subsidy-status` | 查询各地方自治团体的电动汽车民间公告·受理·出库·出库剩余数量及按车型的补贴 |
 
 ### 🧑‍💼 招聘·就业
@@ -165,7 +166,8 @@ npx -y @nomadamas/k-skill@0 update
 | [国家数据处 KOSIS 统计查询](docs/features/kosis-stats.md) | `kosis-stats` | 通过国家数据处运营的 KOSIS（国家统计门户）Open API 查询统计表检索·元数据·数据·大数据集（仅查询） |
 | [韩国银行 ECOS 经济统计查询](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | 通过韩国银行 ECOS Open API 查询基准利率·汇率·消费者物价指数·货币量时间序列及 100 大核心指标 |
 | [韩美国债市场分析](docs/features/government-bond-analysis.md) | `government-bond-analysis` | 验证韩国·美国国债利率与曲线变化、同一观测日的 10 年期利差、官方招标·货币政策日程，并以固定格式整理 |
-| [多资产晨间简报](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | 独立确认美国·韩国最近已结束的交易时段，将全球股票·利率·FX·大宗商品·波动率与韩国传导路径、未来 5 个交易日日程，写成带依据链接的 7 个部分（无需登录·API 密钥） |
+| [多资产晨间简报](docs/features/macro-morning-briefing.md) | `macro-morning-briefing` | 独立确认美国·韩国最近已结束的交易时段，将全球股票·利率·FX·大宗商品·波动率与韩国传导路径、未来 5 个交易日日程，写成带依据链接的 7 个部分（无需登录·API 密钥） |
+| [宏观每周简报](docs/features/macro-weekly-briefing.md) | `macro-weekly-briefing` | 按美国·韩国交易日历独立判定每周已收盘交易日，将全球利率·股市·FX·大宗商品与韩国市场及下周日程整理为带参考来源的固定 6 个部分（无需登录·API 密钥） |
 | [按事件的市场反应调研](docs/features/market-event-impact.md) | `market-event-impact` | 受 GS Quant 的 event_study·event_impact_analysis·CalendarAlignment 结构启发，调查定期·非典型事件的核心变化与市场解读、跨资产传导路径，将事件研究作为辅助证据呈现，并整理类似案例·下一个催化剂（无需登录·API 密钥） |
 
 ### 💊 健康·医疗
@@ -201,7 +203,6 @@ npx -y @nomadamas/k-skill@0 update
 | --- | --- | --- |
 | [KAMIS 农水畜产品价格查询](docs/features/kamis-food-price.md) | `kamis-food-price` | 查询 KAMIS 官方农水畜产品批发·零售价格及期间比较值（经由代理） |
 | [附近酒吧查询](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | 按当前位置查询带营业状态·菜单·座位·电话号码的附近酒吧 |
-| [Hola Poke (올라포케) 驿三店 Poke](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | Hola Poke 驿三店菜单、门店信息、活动参与流程指引 |
 | [BC 卡 eat.pl 美食店搜索](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | 按地区·车站·街区搜索美食店·餐厅·咖啡馆。基于最近 1 个月支付数据的销售额排名与详情链接 |
 | [HeyYumi (헤이유미) 可预约美食店搜索·餐厅预订](docs/features/heyyumi.md) | `heyyumi` | 一次 Google 登录（无需密钥）即可按地区·菜单·条件搜索餐厅·咖啡馆，发送预订请求并确认门店接受/拒绝，实时咨询空位·等位情况。也可以用外语提问 |
 
@@ -237,6 +238,7 @@ npx -y @nomadamas/k-skill@0 update
 | 能做的事 | 技能名称 | 说明 |
 | --- | --- | --- |
 | [奖学金搜索与查询](docs/features/korean-scholarship-search.md) | `korean-scholarship-search` | 检索韩国奖学财团·全国大学·财团·企业奖学金公告，整理金额·资格·资助区间·链接，并提供以韩国标准时间(KST)为基准的当前日期截止状态与按条件的筛选 |
+| [GongmoaView 竞赛·校外活动查询](docs/features/gongmoaview-contests.md) | `gongmoaview-contests` | 无需认证直接调用 GongmoaView(공모아뷰)官方远程 MCP 服务器,按类型·领域·对象·截止·地区·奖金条件检索受理中的竞赛·校外活动·教育公告,并查询单个公告的受理期间·对象·奖金·主办方 |
 | [学校供餐菜单查询](docs/features/k-schoollunch-menu.md) | `k-schoollunch-menu` | 按教育厅·学校名进行 NEIS 学校搜索·供餐菜单查询 |
 | [图书馆图书查询](docs/features/library-book-search.md) | `library-book-search` | 基于 Data4Library (정보나루) 的图书搜索、详情、馆藏图书馆、各图书馆馆藏与否查询 |
 | [KERIS/RISS 学术资料检索](docs/features/keris-academic-search.md) | `keris-academic-search` | 查询学位论文·国内外学术论文·专著·研究报告·学术期刊的元数据与是否可获取原文的标记 |

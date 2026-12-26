@@ -81,6 +81,8 @@
 - korean-law-mcp: https://github.com/chrisryugj/korean-law-mcp — `korean-law-search` 의 신･구조문대비표 엔진(`korean-law-search/scripts/amendment/`)을 upstream 의 `amendment_table` 구현(MIT, Copyright (c) 2025 Chris, 커밋 `dcb866b`)에서 이식했다. 라이선스 전문은 `korean-law-search/scripts/amendment/LICENSE-korean-law-mcp`.
 - korean-privacy-terms upstream: https://github.com/kimlawtech/korean-privacy-terms (Apache-2.0)
 - korean-jangbu-for upstream: https://github.com/kimlawtech/korean-jangbu-for (Apache-2.0; original author @kimlawtech, SpeciAI)
+- Bootpay 알림톡 API 개요: https://commerce.bootpay.ai/alimtalk/overview
+- Bootpay 알림톡 발송·운영: https://commerce.bootpay.ai/alimtalk-ops/overview
 - Popbill developer center: https://developers.popbill.com
 - Popbill Python SDK: https://pypi.org/project/popbill/
 - Popbill 전자세금계산서 환경설정: https://developers.popbill.com/guide/taxinvoice/getting-started/environment-set-up
@@ -177,8 +179,6 @@
 - Lotte Cinema theaters API: https://mcp.aka.page/api/lottecinema/theaters
 - Lotte Cinema movies API: https://mcp.aka.page/api/lottecinema/movies
 - Lotte Cinema seats API: https://mcp.aka.page/api/lottecinema/seats
-- hola-poke-yeoksam reference repo: https://github.com/mnspkm/hola-poke-yeoksam-skill
-- hola-poke-yeoksam remote MCP endpoint: https://hola-poke-yeoksam-skill.onrender.com/mcp
 - Coupang Partners Open API HMAC signature documentation: https://developers.coupangcorp.com/hc/en-us/articles/360033461914-Creating-HMAC-Signature
 - 오늘의집 오늘의딜 공개 페이지: https://ohou.se/commerces/today_deals
 - 오늘의집 오늘의딜 canonical/OG URL: https://store.ohou.se/today_deals
@@ -188,7 +188,7 @@
 - 당근 메인: https://www.daangn.com/
 - 당근 지역 검색 API: https://www.daangn.com/kr/api/v1/regions/keyword?keyword=<지역명>
 - 당근 중고거래 검색 Remix data route: https://www.daangn.com/kr/buy-sell/all/?_data=routes/kr.buy-sell._index
-- 당근부동산 검색 지도 페이지: https://realty.daangn.com/map/{name1}/{name2}/{name3} — SSR `window.RELAY_STORE`에서 매물 후보를 읽는다.
+- 당근부동산 검색 지도 페이지: https://realty.daangn.com/map/{name1}/{name2}/{name3} — TanStack Router SSR 스트림(`<script class="$tsr">`)의 `articles`에서 매물 후보를 읽고, 구버전 `window.RELAY_STORE`는 fallback으로만 쓴다.
 - 당근부동산 폐기된 Remix data route: https://www.daangn.com/kr/realty/?_data=routes/kr.realty._index — 2026-06 기준 HTTP 204 빈 응답, 사용 금지.
 - 당근알바 검색 Remix data route: https://www.daangn.com/kr/jobs/?_data=routes/kr.jobs._index
 - 당근중고차 검색 Remix data route: https://www.daangn.com/kr/cars/?_data=routes/kr.cars._index
@@ -273,8 +273,8 @@
 - 소상공인시장진흥공단 상가(상권)정보 파일데이터(무인증, UTF-8 CSV zip, 분기 갱신): https://www.data.go.kr/data/15083033/fileData.do
 - 상가(상권)정보 다운로드 endpoint: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=<FILE_ID>&fileDetailSn=1 (파일 ID는 데이터셋 페이지에서 분기마다 갱신)
 - 상가(상권)정보 검증 미러 manifest(R2, 직접 원본 timeout 시 fallback): https://pub-c974105a1e4840bcaa264cb2a55d99a1.r2.dev/store-longevity-radar/latest.json
-- 보임(BOIM) 공개 검색(무인증 JSON): https://boim.io/search/?q=<질의>&format=json — `boim-business-search`가 전 업종 업체(소상공인시장진흥공단 상가(상권)정보)·조달 실적 업체 카드(조달청 종합쇼핑몰 품목·계약정보)·진행 중 입찰 공고(나라장터·국방전자조달·LH·한국수자원공사·누리장터)를 한 번에 찾는다. 설명서 https://boim.io/openapi.json, 이용약관 https://boim.io/terms/(무단 대량 수집·재배포 금지). API 키가 필요 없으므로 `k-skill-proxy`를 경유하지 않는다. 운영: ㈜퍼블릭아이디.
-- 보임 업체 카드 요약(마크다운): https://boim.io/vendors/c/<카드 id>/ai.md
+- 보임(BOIM) 공개 검색(무인증 JSON): https://boim.io/search/?q=<질의>&format=json — `boim-business-search`가 전 업종 업체(소상공인시장진흥공단 상가(상권)정보)·업체가 직접 등록한 업체 카드·전통시장(소상공인시장진흥공단 전국전통시장표준데이터)을 한 번에 찾는다. 설명서 https://boim.io/openapi.json, 이용약관 https://boim.io/terms/(무단 대량 수집·재배포 금지). API 키가 필요 없으므로 `k-skill-proxy`를 경유하지 않는다. 운영: ㈜퍼블릭아이디.
+- 보임 업체 카드·시장 요약(마크다운): 검색 결과의 `ai_md` 주소
 - 잡코리아 기업 인재검색: https://www.jobkorea.co.kr/corp/person/find — 기업회원 로그인 세션에서 마스킹 이력서/목록을 읽는 브라우저 기반 경로. 유료 열람/마스킹 해제/포지션 제안은 수동 확인 대상.
 - 사람인 기업회원 인재풀 검색: https://www.saramin.co.kr/zf_user/memcom/talent-pool/main/search — 기업회원 로그인 및 첫 기기 2차 인증 후 현재 보이는 마스킹 후보 정보를 읽는 브라우저 기반 경로. 유료 열람/연락처 확인/제안 발송은 수동 확인 대상.
 - 국가유산청 국가유산 정보 Open API 안내: https://www.khs.go.kr/html/HtmlPage.do?mn=NS_04_04_03&pg=%2Fpublicinfo%2Fpbinfo3_0201.jsp — 국가유산 목록·상세·이미지·동영상·음성·행사 공개 endpoint를 안내한다.
@@ -289,14 +289,16 @@
 - 미국 재무부 입찰 일정: https://www.treasurydirect.gov/auctions/announcements-data-results/ — 발표일·입찰일·결제일을 구별해 입찰일을 일정 evidence에 기록한다.
 - 미국 연방준비제도 FOMC 일정: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm — 이틀 회의의 마지막 날을 결정일로 기록한다.
 - 한국일보 공식 원격 MCP 서버: https://mcp.hankookilbo.com/mcp — 한국일보가 직접 운영하는 무인증 공개 Streamable HTTP MCP endpoint. 무상태 구성이라 `initialize`·`Mcp-Session-Id` 없이 단일 POST `tools/call` 이 `application/json` 으로 응답하므로 `hankookilbo-news` 스킬이 MCP SDK 없이 `curl` 로 직접 호출한다(2026-07-29 실측: 무세션 `tools/call` 200 `application/json`, `Accept` 누락 406, `GET` 405). 공식 MCP Registry 등재명은 `com.hankookilbo.mcp/hankookilbo-mcp` 이고, 기사 본문 전문 없이 제목·발행시각·원문 링크·썸네일·짧은 발췌만 반환한다. 원문 URL 에는 서버가 `?did=mcp` 유입 파라미터를 붙인다. 인증이 없으므로 `k-skill-proxy` 를 경유하지 않는다.
+- 공모아뷰 공식 원격 MCP 서버: https://www.gongmoaview.com/mcp — 공모아뷰가 직접 운영하는 무인증 읽기 전용 Streamable HTTP MCP endpoint. 무상태 구성이라 `initialize`·`Mcp-Session-Id` 없이 단일 POST `tools/call` 이 `application/json` 으로 응답하므로 `gongmoaview-contests` 스킬이 MCP SDK 없이 `curl` 로 직접 호출한다. 도구는 `search_contests`·`get_contest` 두 개이고 모두 `readOnlyHint: true` 다. 서버 카드는 https://www.gongmoaview.com/.well-known/mcp/server-card.json, 서버 소개 저장소는 https://github.com/aview03/GongmoaView-MCP 이다. 공고 제목·주최·마감일·1등 상금·올라온 사이트 수·공모아뷰 공고 페이지 링크를 반환하고, 지원·접수는 각 공고의 주최 측 원문에서 해야 한다. 인증이 없으므로 `k-skill-proxy` 를 경유하지 않는다.
 - 흥익메디케어 동물약국 MCP 서버: https://hkmedi.co.kr/pharmacy-mcp — 민간 동물용의약품 유통사 흥익메디케어가 운영하는 무인증 공개 Streamable HTTP MCP endpoint. `initialize`에서 세션 ID를 발급하고 `find_animal_pharmacies`, `search_product`, `find_pharmacies_by_product`를 제공한다. 제품 취급 약국은 최근 6개월 흥익메디케어 구매 이력 기준이며 현재 재고·전국 포괄성을 보장하지 않는다(2026-08-25 실측: 서버 `hkmedi-pharmacy-mcp` 1.0.0, 서울 강남구 목록·항생제 검색·서울 취급 약국 정상 응답). 인증이 없으므로 `k-skill-proxy`를 경유하지 않는다.
-- 미국 재무부 일별 par yield curve CSV: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve — `multi-asset-morning-briefing`의 `yields` helper가 같은 host의 `/daily-treasury-rates.csv/<YYYY>/all?type=daily_treasury_yield_curve&field_tdr_date_value=<YYYY>&page&_format=csv`를 직접 호출한다. 헤더는 `Date,"1 Mo",... ,"10 Yr","20 Yr","30 Yr"`, 값은 퍼센트, 날짜는 `MM/DD/YYYY`, 행은 최신순. 무인증 공개 read-only이므로 `k-skill-proxy`를 경유하지 않는다. 2026-09-16 실측에서 응답이 19초대까지 걸렸으므로 helper 기본 타임아웃은 30초다.
-- Cboe VIX History CSV: https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv — `multi-asset-morning-briefing`이 미국 최근 완료 세션과 VIX 종가(`pt`)를 확인하는 공식 read-only 원천.
-- ECB Data API EXR: https://data-api.ecb.europa.eu/service/data/EXR/ — `multi-asset-morning-briefing`이 EUR 기준 USD·JPY·GBP reference rate를 받아 EUR/USD·USD/JPY·GBP/USD와 통화쌍별 단위를 계산하는 공식 원천.
+- 미국 재무부 일별 par yield curve CSV: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve — `macro-morning-briefing`의 `yields` helper가 같은 host의 `/daily-treasury-rates.csv/<YYYY>/all?type=daily_treasury_yield_curve&field_tdr_date_value=<YYYY>&page&_format=csv`를 직접 호출한다. 헤더는 `Date,"1 Mo",... ,"10 Yr","20 Yr","30 Yr"`, 값은 퍼센트, 날짜는 `MM/DD/YYYY`, 행은 최신순. 무인증 공개 read-only이므로 `k-skill-proxy`를 경유하지 않는다. 2026-09-16 실측에서 응답이 19초대까지 걸렸으므로 helper 기본 타임아웃은 30초다.
+- Cboe VIX History CSV: https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv — `macro-morning-briefing`이 미국 최근 완료 세션과 VIX 종가(`pt`)를 확인하는 공식 read-only 원천.
+- ECB Data API EXR: https://data-api.ecb.europa.eu/service/data/EXR/ — `macro-morning-briefing`이 EUR 기준 USD·JPY·GBP reference rate를 받아 EUR/USD·USD/JPY·GBP/USD와 통화쌍별 단위를 계산하는 공식 원천.
 - U.S. Treasury daily par yield curve CSV: https://home.treasury.gov/resource-center/data-chart-center/interest-rates — 미국 세션과 관측일이 일치할 때 2Y·10Y·30Y와 2s10s를 계산하는 공식 원천.
 - 한국은행 ECOS `802Y001`: https://ecos.bok.or.kr/api — 한국 최근 완료 세션과 KOSPI·KOSDAQ 종가를 독립 확인하는 공식 원천.
-- FRED 공개 CSV: https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID1>,<ID2> — `multi-asset-morning-briefing`의 보조 fallback. helper는 ZIP 멤버를 전부 날짜 기준으로 병합하고 시리즈별 `stale`·`lag_days`를 보고하므로 목표 세션과 다른 값은 브리핑에서 제외한다.
-- JS 챌린지로 보호되는 시장 데이터 집계 사이트는 `multi-asset-morning-briefing`의 조회 경로에서 제외하고 공식 정적 endpoint를 우선한다.
+- FRED 공개 CSV: https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID1>,<ID2> — `macro-morning-briefing`의 보조 fallback. helper는 ZIP 멤버를 전부 날짜 기준으로 병합하고 시리즈별 `stale`·`lag_days`를 보고하므로 목표 세션과 다른 값은 브리핑에서 제외한다.
+- JS 챌린지로 보호되는 시장 데이터 집계 사이트는 `macro-morning-briefing`의 조회 경로에서 제외하고 공식 정적 endpoint를 우선한다.
+- `macro-weekly-briefing`은 로그인·API 키·프록시 없이 미국 재무부 월별 par yield curve XML(`pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=<YYYYMM>`, 연별 CSV 폴백), Cboe VIX History CSV, FRED 공개 CSV(`DJIA`·`SP500`·`NASDAQCOM`·`DCOILWTICO`), ECB EXR CSV, 한국은행 ECOS 공개 API(`802Y001` 코스피·코스닥, `731Y003` 원/달러 15:30 종가, `817Y002` 국고채 3Y·10Y, 10일 청크 분할)를 직접 호출해 미국·한국 주간 완료 세션을 독립 판별한다.
 - `market-event-impact`의 사건 원천은 해당 사건의 정부·중앙은행·규제기관·거래소·기업 공식 발표를 우선한다. 예: 연준 FOMC(https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm), 미국 노동통계국 CPI(https://www.bls.gov/cpi/), 한국은행 통화정책(https://www.bok.or.kr/portal/main/main.do). 당시 시장 해석과 예상치는 Reuters(https://www.reuters.com/) 등 보도와 분리해 기록한다.
 - `market-event-impact`의 가격 원천은 해당 시장의 거래소·공식 시계열을 우선한다. 미국 재무부 금리(https://home.treasury.gov/resource-center/data-chart-center/interest-rates), Cboe VIX(https://www.cboe.com/tradable_products/vix/vix_historical_data/), FRED(https://fred.stlouisfed.org/) 등의 관측시각·시간대·가격종류를 보존한다. Investing.com 역사적 데이터(https://www.investing.com/)는 공식 확정 종가가 부족할 때 보조로 사용하며 사건 자체의 근거로 쓰지 않는다.
 - DART 공개 공시 원문: https://dart.fss.or.kr/ — `company-analysis`가 회사명·접수번호·정정 여부와 연결 재무제표 목차를 확인한다. `dsaf001/main.do?rcpNo=<접수번호>`의 목차와 `report/viewer.do` 하위 표를 동일 접수번호·문서번호·목차 위치로 묶는다. OpenDART API는 개인 인증키가 필요해 이 스킬의 기본 경로에서 제외한다.

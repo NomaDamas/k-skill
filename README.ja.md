@@ -61,7 +61,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 
 ## 何ができるか
 
-合計134のスキルを、韓国の実生活の領域別カテゴリに分けました。各領域は下の個別の表にまとめています。
+合計137のスキルを、韓国の実生活の領域別カテゴリに分けました。各領域は下の個別の表にまとめています。
 
 ### 🚉 移動・交通・旅行
 
@@ -126,6 +126,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [認許可営業状態の照会](docs/features/localdata-business-status.md) | `localdata-business-status` | 商号+市郡区で町の事業所（208業種）の営業/休業/廃業・業歴・住所を照会します（LOCALDATA、認証不要） |
 | [長寿店舗レーダー](docs/features/store-longevity-radar.md) | `store-longevity-radar` | 商店（商圏）情報の公開ファイル（認証不要）で業種・商号キーワードの店舗を全件抽出し、過去のスナップショットと商号+座標をマッチングして長寿店舗を抽出します |
 | [韓国の事業者帳簿の自動化](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | `kimlawtech/korean-jangbu-for` ベースで、カード・銀行・レシート・税金計算書を入力 → 標準取引履歴・勘定科目・税理士提出用CSV・経営レポートを生成するthin wrapperです |
+| [Bootpay（부트페이）アリムトーク送信](docs/features/bootpay-alimtalk.md) | `bootpay-alimtalk` | Bootpayアリムトーク API（1件6.5ウォン・月額基本料なし）でカカオチャンネル連携から公式・独自テンプレートの照会まで行い、必須変数・送信除外・予約時刻を検査したプレビューの後、承認を得て単件・一括送信と結果照会をローカルBYOK方式で行います |
 | [Popbill（팝빌）業務API](docs/features/popbill.md) | `popbill` | Popbillの電子税金計算書・電子明細書・現金領収証・SMS・KakaoTalk・FAX・休廃業/企業情報・口座照会・Hometax（홈택스）収集をローカルBYOK方式で呼び出します |
 | [Naver検索広告のパフォーマンス照会](docs/features/naver-ad-performance.md) | `naver-ad-performance` | Naver検索広告のキャンペーン/広告グループ/キーワードのインプレッション数・クリック数・広告費・CTR・CPC・コンバージョン数を照会し、関連キーワード・月間検索ボリュームのツールを提供します（読み取り専用、ローカル実行専用） |
 | [Kakao Sync簡単会員登録設定](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | Kakao Developersコンソール・Kakao BusinessでKakao Sync（카카오싱크）簡単会員登録・KakaoTalkチャンネル連携・同意項目審査を設定し、`precheck.py`事前チェックと個人情報マスキングキャプチャを支援します |
@@ -140,7 +141,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [不正当制裁業者の照会](docs/features/g2b-sanctioned-supplier.md) | `g2b-sanctioned-supplier` | 事業者番号でNara Marketの不正当制裁（照会時点で有効な制裁）を照会します（公共データポータル API、プロキシ経由） |
 | [国防電子調達の公告照会](docs/features/d2b-notice-search.md) | `d2b-notice-search` | 国防電子調達システム（D2B）の公開入札公告画面をAside Browser優先で照会し、公告件名・公告区分・日付・G2B公告番号・発注機関の条件で検索します |
 | [S2B学校市場（학교장터）公告照会](docs/features/s2b-notice-search.md) | `s2b-notice-search` | S2B学校市場の公開顧客公告/見積依頼画面をブラウザ優先で照会し、一覧・詳細のHTML fixtureをパースします |
-| [Boim（보임）の業者・入札探し](docs/features/boim-business-search.md) | `boim-business-search` | 地域×業種・商号で全国の業者、品名で公共調達実績のある業者、単語で進行中の公共機関入札公告（Nara Market・国防電子調達・LH・韓国水資源公社・Nuri市場（누리장터））を一括で照会します（Boim公開検索、認証不要） |
+| [Boim（보임）の業者探し](docs/features/boim-business-search.md) | `boim-business-search` | 地域×業種・商号で全国の業者、事業者が自ら登録した業者カード、伝統市場・市日を一括で照会します（Boim公開検索、認証不要） |
 | [電気自動車補助金の状況照会](docs/features/ev-subsidy-status.md) | `ev-subsidy-status` | 自治体別のEV民間公告・受付・出庫・出庫残台数とモデル別補助金を照会します |
 
 ### 🧑‍💼 採用・求人
@@ -165,7 +166,8 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [国家データ処KOSIS統計照会](docs/features/kosis-stats.md) | `kosis-stats` | 国家データ処が運営するKOSIS（国家統計ポータル）Open APIで、統計表の検索・メタ・データ・大容量資料を照会します（照会専用） |
 | [韓国銀行ECOS経済統計照会](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | 韓国銀行ECOS Open APIで、政策金利・為替レート・消費者物価指数・通貨量の時系列と100大核心指標を照会します |
 | [韓米国債市場の分析](docs/features/government-bond-analysis.md) | `government-bond-analysis` | 韓国・米国の国債金利とカーブの変化、同一観測日の10年金利差、公式入札・金融政策スケジュールを検証し、固定された形式で整理します |
-| [マルチアセット・モーニングブリーフィング](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | 米国・韓国の直近に終了したセッションを独立して確認し、グローバル株式・金利・FX・コモディティ・ボラティリティと韓国への伝播経路、今後5営業日のスケジュールを根拠リンク付きの7セクションで作成します（ログイン・APIキー不要） |
+| [マルチアセット・モーニングブリーフィング](docs/features/macro-morning-briefing.md) | `macro-morning-briefing` | 米国・韓国の直近に終了したセッションを独立して確認し、グローバル株式・金利・FX・コモディティ・ボラティリティと韓国への伝播経路、今後5営業日のスケジュールを根拠リンク付きの7セクションで作成します（ログイン・APIキー不要） |
+| [マクロ週間ブリーフィング](docs/features/macro-weekly-briefing.md) | `macro-weekly-briefing` | 米国・韓国の取引カレンダー別に週間完了セッションを独立して判別し、グローバル金利・株式・FX・コモディティと韓国市場、翌週の予定を出典付きの固定6セクションで作成します（ログイン・APIキー不要） |
 | [事象別の市場反応リサーチ](docs/features/market-event-impact.md) | `market-event-impact` | GS Quantの event_study・event_impact_analysis・CalendarAlignment 構造に着想を得て、定例・非定型の事象の核心的な変化と市場解釈、クロスアセットの伝播経路を調査し、イベントスタディは補助証拠として提示しつつ、類似事例・次のカタリストまで整理します（ログイン・APIキー不要） |
 
 ### 💊 健康・医療
@@ -201,7 +203,6 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | --- | --- | --- |
 | [KAMIS農水畜産物価格照会](docs/features/kamis-food-price.md) | `kamis-food-price` | KAMIS公式の農水畜産物の卸売・小売価格と期間比較値を照会します（プロキシ経由） |
 | [近くの飲み屋の照会](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | 現在地基準で、営業状態・メニュー・座席・電話番号を含む近くの飲み屋を照会します |
-| [Hola Poke駅三（올라포케 역삼）ポケ](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | Hola Poke駅三店のメニュー、店舗情報、イベント参加フローを案内します |
 | [BCカードeat.plのグルメ検索](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | 地域・駅・町基準のグルメ・飲食店・カフェ検索です。直近1か月の決済データに基づく売上上位と詳細リンクを提供します |
 | [HeyYumi（헤이유미）予約可能なグルメ検索・飲食店予約](docs/features/heyyumi.md) | `heyyumi` | Googleログイン1回（キー不要）で地域・メニュー・条件別の飲食店・カフェを検索し、予約リクエストと店舗の承認/拒否確認、リアルタイムの空席・待ち状況の問い合わせができます。外国語で質問してもかまいません |
 
@@ -237,6 +238,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | できること | スキル名 | 説明 |
 | --- | --- | --- |
 | [奨学金の検索および照会](docs/features/korean-scholarship-search.md) | `korean-scholarship-search` | 韓国奨学財団・全国の大学・財団・企業の奨学公告を検索し、金額・資格・支援区間・リンクを整理し、KST基準の現在日での締切状態と条件別フィルタリングまで提供します |
+| [公募アビュー 公募展・対外活動の照会](docs/features/gongmoaview-contests.md) | `gongmoaview-contests` | 公募アビュー(공모아뷰)公式リモートMCPサーバーを認証なしで直接呼び出し、受付中の公募展・対外活動・教育公告を種類・分野・対象・締切・地域・賞金の条件で検索し、公告1件の受付期間・対象・賞金・主催を照会します |
 | [学校給食の献立照会](docs/features/k-schoollunch-menu.md) | `k-schoollunch-menu` | 教育庁・学校名でNEISの学校検索・給食献立を照会します |
 | [図書館の図書照会](docs/features/library-book-search.md) | `library-book-search` | 図書館情報ナル（도서관 정보나루）ベースの図書検索、詳細、所蔵図書館、図書館別の所蔵有無照会です |
 | [KERIS/RISS学術資料検索](docs/features/keris-academic-search.md) | `keris-academic-search` | 学位論文・国内外の学術論文・単行本・研究報告書・学術誌のメタデータと原文可否表示を照会します |

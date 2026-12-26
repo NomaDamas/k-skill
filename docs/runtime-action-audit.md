@@ -22,8 +22,9 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `assembly-bill-vote-search` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `bccard-eatpl-search` | `lookup` | 요청한 장소의 맛집·음식점·카페와 상세 링크 조회 완료 |
 | `biz-health-check` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
-| `boim-business-search` | `lookup` | 요청한 업체·조달 실적 업체·입찰 공고 조회를 완료하고, 별도 후속 행동 요청 시 업체 카드나 공고를 낸 공식 시스템(나라장터 등)으로 연결 |
+| `boim-business-search` | `lookup` | 요청한 업체·등록 업체 카드·전통시장 조회를 완료하고, 별도 후속 행동 요청 시 업체 카드나 시장 안내 페이지로 연결 |
 | `bok-ecos-stats` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
+| `bootpay-alimtalk` | `submission` | 템플릿·수신자 미리보기 → `clarify` 후 알림톡 발송·예약 취소 |
 | `building-register-search` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `bunjang-search` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `cheap-gas-nearby` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
@@ -54,6 +55,7 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `g2b-order-plan-search` | `legal` | 공식 조달 표면에서 로그인·공고/서류 준비를 진행하고 `clarify` 후 허용된 제출 |
 | `g2b-sanctioned-supplier` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `geeknews-search` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
+| `gongmoaview-contests` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `gongsijiga-search` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `gov-overseas-trip-report` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `government-bond-analysis` | `lookup` | 한국·미국 국채 금리의 관측일·만기·단위를 검증해 변화와 공식 확인 일정을 출처와 함께 정리 |
@@ -61,7 +63,6 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `han-river-water-level` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `hankookilbo-news` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `highway-traffic-status` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
-| `hola-poke-yeoksam` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `heyyumi` | `booking` | 예약 가능한 매장 검색 → `clarify` 후 `reserve` 전송 → `cli.next`로 매장 수락/거절 확인 |
 | `household-waste-info` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `housing-official-price` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
@@ -114,13 +115,14 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `library-book-search` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
 | `localdata-business-status` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `lotto-results` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
+| `macro-morning-briefing` | `lookup` | 공개 시장 데이터를 관측일·출처와 함께 조회하고, 미확인·지연 수치는 본문에서 제외 |
+| `macro-weekly-briefing` | `lookup` | 미국·한국 주간 완료 세션을 독립 판별해 공개 시장 데이터를 조회하고, 미확인 수치는 추정 없이 6개 섹션 매크로 주간 브리핑으로 정리 |
 | `market-event-impact` | `lookup` | 사건의 공식 발표·당시 보도·확정 가격을 대조하고, 교차자산 영향과 근거등급을 한국어로 설명 |
 | `market-kurly-search` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `mfds-drug-safety` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `mfds-food-safety` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `myrealtrip-search` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |
 | `mofa-travel-safety` | `lookup` | 외교부 국가·지역별 공식 여행경보 조회 완료 |
-| `multi-asset-morning-briefing` | `lookup` | 공개 시장 데이터를 관측일·출처와 함께 조회하고, 미확인·지연 수치는 본문에서 제외 |
 | `naming-house` | `local` | 요청 산출물을 로컬에서 실제 생성·변환·정리 |
 | `national-pension-workplace` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `naver-ad-performance` | `account` | 지원되는 계정 작업 수행 → 비가역 변경 직전 `clarify` |
@@ -170,7 +172,6 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `daangn-used-goods-search` | [#445](https://github.com/NomaDamas/k-skill/issues/445) |
 | `daiso-product-search` | [#452](https://github.com/NomaDamas/k-skill/issues/452) |
 | `danawa-price-search` | [#446](https://github.com/NomaDamas/k-skill/issues/446) |
-| `hola-poke-yeoksam` | [#447](https://github.com/NomaDamas/k-skill/issues/447) |
 | `market-kurly-search` | [#454](https://github.com/NomaDamas/k-skill/issues/454) |
 | `ohou-today-deal` | [#448](https://github.com/NomaDamas/k-skill/issues/448) |
 | `olive-young-search` | [#449](https://github.com/NomaDamas/k-skill/issues/449) |

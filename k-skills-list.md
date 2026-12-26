@@ -1,6 +1,6 @@
 # k-skill 스킬 리스트
 
-한국 특화 검색·조회·자동화 에이전트 스킬 모음 (총 134개)
+한국 특화 검색·조회·자동화 에이전트 스킬 모음 (총 137개)
 
 ## 쇼핑 · 커머스
 - **coupang-product-search** — 쿠팡 Partners API로 상품 검색·로켓배송·가격 후보 비교
@@ -61,7 +61,7 @@
 - **g2b-sanctioned-supplier** — 나라장터 부정당제재업체(입찰참가자격 제한) 조회
 - **d2b-notice-search** — 국방전자조달(D2B) 공개 입찰공고 검색
 - **s2b-notice-search** — S2B 학교장터 공고/견적요청 목록 조회
-- **boim-business-search** — 보임으로 전국 업체·조달 실적 업체·공공기관 입찰 공고 통합 찾기
+- **boim-business-search** — 보임으로 전국 업체·직접 등록 업체 카드·전통시장 장날 찾기
 - **nts-business-registration** — 국세청 사업자등록 진위확인·상태조회
 - **nts-tax-delinquency** — 국세청 고액·상습체납자 명단 조회
 - **fsc-corporate-info** — 금융위 기업기본정보(대표자·설립일·업종) 조회
@@ -70,7 +70,8 @@
 - **localdata-business-status** — 인허가 208종 사업장의 영업/휴업/폐업 상태·업력 조회
 
 ## 금융 · 투자 · 통계
-- **multi-asset-morning-briefing** — 글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로 7섹션 브리핑
+- **macro-morning-briefing** — 글로벌 주식·금리·외환·원자재·변동성과 한국시장 전달 경로 7섹션 브리핑
+- **macro-weekly-briefing** — 미국·한국 주간 완료 세션 기반 금리·증시·FX·원자재·한국시장 6섹션 주간 브리핑
 - **market-event-impact** — 정례 발표·비정형 사건의 교차자산 전달경로·시장 해석 정리
 - **government-bond-analysis** — 한·미 국채 커브 변화·금리차·입찰/통화정책 일정 분석
 - **korean-bond-search** — 한국 채권 발행조건·잔액·CALL/PUT·CB/EB/BW 검색·비교
@@ -82,6 +83,7 @@
 - **kosis-stats** — KOSIS 국가통계포털 통계표 검색·메타데이터·데이터 조회
 - **kamis-food-price** — KAMIS 농수축산물 도소매 가격·기간별 비교
 - **consumer-price-safety-search** — 소비자원 참가격·소비자24 물품/리콜 정보 (draft)
+- **bootpay-alimtalk** — 부트페이 알림톡 채널 연동·템플릿 조회·미리보기·승인 후 발송·결과 조회
 - **popbill** — 팝빌 전자세금계산서·현금영수증·문자·팩스·휴폐업 조회
 - **korean-jangbu-for** — 1인 법인·프리랜서·개인사업자 장부 자동화
 
@@ -108,7 +110,6 @@
 - **cheap-gas-nearby** — 근처 최저가 주유소 조회
 - **parking-lot-search** — 근처 주차장·공영주차장 조회
 - **seoul-density** — 서울 주요 121개 핫스팟 실시간 혼잡도·인구 현황
-- **hola-poke-yeoksam** — 올라포케 역삼점 메뉴·매장·이벤트 안내
 
 ## 채용 · 창업 · 지원사업
 - **job-posting-match** — 이력서 기반 잡코리아·사람인 공고 검색·적합도 분석
@@ -119,6 +120,7 @@
 - **government-support-survey** — K-Startup·기업마당·NIPA·KOCCA·SMTECH 공고 전수조사·적합성 분류
 - **store-longevity-radar** — 상권정보 공개파일로 장수 점포(N년 이상 영업) 선별
 - **korean-scholarship-search** — 한국 장학금 공고 검색·금액/자격 추출·필터
+- **gongmoaview-contests** — 공모아뷰 공식 MCP로 접수 중 공모전·대외활동·교육 공고 검색·상세
 
 ## 문서 · 한국어 텍스트
 - **hwp** — kordoc 기반 HWP/HWPX 파싱·JSON 추출·diff·양식 채우기

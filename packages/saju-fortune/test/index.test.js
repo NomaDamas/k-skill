@@ -187,3 +187,26 @@ test("checkCompatibility compares two profiles with readable guidance", () => {
   assert.ok(result.focusAreas.length >= 2);
   assert.match(result.summary, /궁합|관계/);
 });
+
+
+test("analyzeSaju advances the day pillar for late midnight (23:00-23:59)", () => {
+  const beforeMidnight = analyzeSaju({
+    birthDate: "1990-03-15",
+    birthTime: "22:30",
+    gender: "male"
+  });
+  const lateZi = analyzeSaju({
+    birthDate: "1990-03-15",
+    birthTime: "23:30",
+    gender: "male"
+  });
+  const nextMorning = analyzeSaju({
+    birthDate: "1990-03-16",
+    birthTime: "00:30",
+    gender: "male"
+  });
+
+  assert.equal(lateZi.pillars.day.label, nextMorning.pillars.day.label);
+  assert.equal(lateZi.pillars.hour.label, nextMorning.pillars.hour.label);
+  assert.notEqual(lateZi.pillars.day.label, beforeMidnight.pillars.day.label);
+});

@@ -60,7 +60,7 @@ If k-skill connects your agent to **Korean services**, the two below connect it 
 
 ## What Can It Do
 
-We've divided a total of 134 skills into categories by area of Korean daily life. Each area is organized in its own table below.
+We've divided a total of 137 skills into categories by area of Korean daily life. Each area is organized in its own table below.
 
 ### 🚉 Mobility, Transit & Travel
 
@@ -125,6 +125,7 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | [Licensing business status lookup](docs/features/localdata-business-status.md) | `localdata-business-status` | Look up open/suspended/closed status, business age, and address for neighborhood businesses (208 industries) by trade name + city/county/district (LOCALDATA, unauthenticated) |
 | [Long-lived store radar](docs/features/store-longevity-radar.md) | `store-longevity-radar` | From public commercial-district (상권) information files (unauthenticated), extract all stores matching an industry/trade-name keyword, then match past snapshots by trade name + coordinates to extract long-lived stores |
 | [Korean business bookkeeping automation](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | Thin wrapper based on `kimlawtech/korean-jangbu-for` that takes card/bank/receipt/tax-invoice inputs and produces standardized transactions, account titles, an accountant handoff CSV, and a management report |
+| [Bootpay (부트페이) AlimTalk sending](docs/features/bootpay-alimtalk.md) | `bootpay-alimtalk` | Connect a Kakao channel and look up official and custom templates via the Bootpay (부트페이) AlimTalk API (6.5 KRW per message, no monthly fee), preview with required-variable, opt-out, and reservation-time checks, then send single or bulk KakaoTalk AlimTalk messages after approval and check results in a local BYOK manner |
 | [Popbill (팝빌) business API](docs/features/popbill.md) | `popbill` | Call Popbill (팝빌) e-tax invoices, electronic statements, cash receipts, SMS, KakaoTalk, fax, business-open/close and corporate info, account lookup, and HomeTax collection in a local BYOK manner |
 | [Naver Search Ad performance lookup](docs/features/naver-ad-performance.md) | `naver-ad-performance` | Query Naver Search Ad campaign/ad group/keyword impressions, clicks, spend, CTR, CPC, and conversions, plus related-keyword and monthly-volume tools (read-only, local execution only) |
 | [Kakao Sync sign-up setup](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | Set up Kakao Sync (카카오싱크) simple sign-up, KakaoTalk Channel linking, and consent-item reviews in Kakao Developers and Kakao Business with `precheck.py` validation and masked screenshot tools |
@@ -139,7 +140,7 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | [Improper-bidder sanctioned supplier lookup](docs/features/g2b-sanctioned-supplier.md) | `g2b-sanctioned-supplier` | Query Nara Marketplace improper-bidder sanctions (sanctions valid as of the lookup time) by business registration number (Public Data Portal API, via proxy) |
 | [Defense electronic procurement notice lookup](docs/features/d2b-notice-search.md) | `d2b-notice-search` | Query the Defense Electronic Procurement System (D2B) public bid notice screen with Aside Browser as the preferred path, searching by notice title, notice type, date, G2B notice number, and ordering agency |
 | [S2B School Marketplace notice lookup](docs/features/s2b-notice-search.md) | `s2b-notice-search` | Query the S2B School Marketplace public customer notice/quote-request screen with a browser-first approach, parsing list and detail HTML fixtures |
-| [Find Boim companies & bids](docs/features/boim-business-search.md) | `boim-business-search` | In one query, find national companies by region×industry/trade name, companies with public procurement track records by product name, and ongoing public-agency bid notices (Nara Marketplace, D2B, LH, Korea Water Resources Corporation, Nuri Marketplace) by keyword (Boim public search, unauthenticated) |
+| [Find Boim companies](docs/features/boim-business-search.md) | `boim-business-search` | In one query, find national companies by region×industry/trade name, vendor cards that businesses registered themselves, and traditional markets with market days (Boim public search, unauthenticated) |
 | [EV subsidy status lookup](docs/features/ev-subsidy-status.md) | `ev-subsidy-status` | Query local-government EV private notices, applications, deliveries, and remaining delivery counts, plus subsidies by model |
 
 ### 🧑‍💼 Hiring & Jobs
@@ -164,7 +165,8 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | [Statistics Korea (국가데이터처) KOSIS statistics lookup](docs/features/kosis-stats.md) | `kosis-stats` | Query statistical tables, metadata, data, and large-scale datasets via the KOSIS (Korean Statistical Information Service) Open API operated by Statistics Korea (국가데이터처) (lookup only) |
 | [Bank of Korea (한국은행) ECOS economic statistics lookup](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | Query time series for the base rate, exchange rates, consumer price index, and money supply, plus 100 key indicators, via the Bank of Korea (한국은행) ECOS Open API |
 | [Korea–US government bond market analysis](docs/features/government-bond-analysis.md) | `government-bond-analysis` | Verify Korean and US government bond yields and curve changes, the 10-year yield spread on the same observation date, and official auction/monetary policy schedules, and present them in a fixed format |
-| [Multi-asset morning briefing](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | Independently verify the most recently completed US and Korean sessions, and write up 7 sections with supporting links covering global stocks, rates, FX, commodities, volatility, the Korean transmission path, and the schedule for the next 5 trading days (no login or API key required) |
+| [Multi-asset morning briefing](docs/features/macro-morning-briefing.md) | `macro-morning-briefing` | Independently verify the most recently completed US and Korean sessions, and write up 7 sections with supporting links covering global stocks, rates, FX, commodities, volatility, the Korean transmission path, and the schedule for the next 5 trading days (no login or API key required) |
+| [Macro weekly briefing](docs/features/macro-weekly-briefing.md) | `macro-weekly-briefing` | Independently identify completed weekly sessions by US and Korean trading calendars, and compile global rates, equities, FX, commodities, the Korean market, and next week's economic calendar into a fixed 6-section briefing with sources (no login or API key required) |
 | [Per-event market reaction research](docs/features/market-event-impact.md) | `market-event-impact` | Inspired by GS Quant's event_study, event_impact_analysis, and CalendarAlignment structures, investigate the key changes and market interpretation of regular and irregular events and their cross-asset transmission paths, present event studies as supporting evidence, and summarize similar cases and next catalysts (no login or API key required) |
 
 ### 💊 Health & Medical
@@ -200,7 +202,6 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | --- | --- | --- |
 | [KAMIS agricultural, fisheries & livestock price lookup](docs/features/kamis-food-price.md) | `kamis-food-price` | Query official KAMIS wholesale/retail prices for agricultural, fisheries, and livestock products and period-over-period comparison values (via proxy) |
 | [Nearby bar lookup](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | Query nearby bars based on your current location, including opening status, menu, seating, and phone number |
-| [Hola Poke (올라포케) Yeoksam poke](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | Menu, store info, and event participation flow for the Hola Poke (올라포케) Yeoksam branch |
 | [BC Card eat.pl restaurant search](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | Search restaurants/food spots/cafes by region, station, or neighborhood. Top sellers based on the last month's payment data, with detail links |
 | [HeyYumi (헤이유미) bookable restaurant search & dining reservation](docs/features/heyyumi.md) | `heyyumi` | With a single Google login (no key), search restaurants/cafes by region, menu, and conditions, send booking requests and check the store's acceptance/decline, and inquire about real-time seating/waiting. You can ask in a foreign language too |
 
@@ -236,6 +237,7 @@ We've divided a total of 134 skills into categories by area of Korean daily life
 | What it can do | Skill name | Description |
 | --- | --- | --- |
 | [Scholarship search & lookup](docs/features/korean-scholarship-search.md) | `korean-scholarship-search` | Search scholarship announcements from the Korea Student Aid Foundation (한국장학재단), universities nationwide, foundations, and corporations, summarizing amount, eligibility, support tiers, and links, and providing current-date closure status based on KST and filtering by conditions |
+| [GongmoaView contest & activity lookup](docs/features/gongmoaview-contests.md) | `gongmoaview-contests` | Directly call the GongmoaView (공모아뷰) official remote MCP server without authentication to search open contests, extracurricular activities, and education listings by type, field, target, deadline, region, and prize, and read the application period, eligibility, prize, and host of a single listing |
 | [School meal menu lookup](docs/features/k-schoollunch-menu.md) | `k-schoollunch-menu` | Search schools and query meal menus by office of education/school name via NEIS |
 | [Library book lookup](docs/features/library-book-search.md) | `library-book-search` | Book search, details, holding libraries, and per-library hold status based on Library Information Naru (도서관 정보나루) |
 | [KERIS/RISS academic material search](docs/features/keris-academic-search.md) | `keris-academic-search` | Query metadata and full-text availability for theses, domestic and international academic papers, monographs, research reports, and journals |

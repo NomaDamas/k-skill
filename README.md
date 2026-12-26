@@ -18,6 +18,8 @@ KTX, KBO, 로또, 당근, 쿠팡, 카톡, 정부24, 홈택스 등등 귀찮은 �
 
 Claude Code, Codex, OpenCode, OpenClaw/ClawHub 등 각종 코딩 에이전트 지원합니다.
 
+처음이라면 [k-skill 소개 글](https://blog.nomadamas.org/posts/k-skill-intro/)에서 무엇을 맡길 수 있는지 먼저 보세요.
+
 추가 클라이언트 API 레이어는 불필요합니다. 필요한 경우 `k-skill-proxy` 같은 프록시 서버에 HTTP 요청만 넣으면 됩니다.
 
 공개 API 프록시를 사용하는 스킬의 개인정보 처리 기준은
@@ -68,7 +70,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 
 ## 어떤 걸 할 수 있나
 
-총 134개 스킬을 한국 실생활 영역별 카테고리로 나눴습니다. 각 영역은 아래 별도 표에 정리되어 있습니다.
+총 137개 스킬을 한국 실생활 영역별 카테고리로 나눴습니다. 각 영역은 아래 별도 표에 정리되어 있습니다.
 
 ### 🚉 이동·교통·여행
 
@@ -133,6 +135,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [인허가 영업상태 조회](docs/features/localdata-business-status.md) | `localdata-business-status` | 상호+시군구로 동네 사업장(208업종)의 영업/휴업/폐업·업력·주소 조회(LOCALDATA 무인증) |
 | [장수 점포 레이더](docs/features/store-longevity-radar.md) | `store-longevity-radar` | 상가(상권)정보 공개파일(무인증)로 업종·상호 키워드 점포 전수를 뽑고, 과거 스냅샷과 상호+좌표 매칭해 장수 점포 추출 |
 | [한국 사업자 장부 자동화](docs/features/korean-jangbu-for.md) | `korean-jangbu-for` | `kimlawtech/korean-jangbu-for` 기반 카드·은행·영수증·세금계산서 입력 → 표준 거래내역·계정과목·세무사 전달 CSV·경영 리포트 생성 thin wrapper |
+| [부트페이 알림톡 발송](docs/features/bootpay-alimtalk.md) | `bootpay-alimtalk` | 부트페이 알림톡(건당 6.5원, 월 기본료 없음)으로 카카오 채널 연동부터 공식·자체 템플릿 조회, 필수 변수·발송 제외·예약 시각 검사 미리보기, 승인 후 단건·벌크 발송과 결과 조회까지 로컬 BYOK 방식으로 처리 |
 | [팝빌 업무 API](docs/features/popbill.md) | `popbill` | 팝빌 전자세금계산서·전자명세서·현금영수증·문자·카카오톡·팩스·휴폐업/기업정보·계좌조회·홈택스 수집을 로컬 BYOK 방식으로 호출 |
 | [네이버 검색광고 성과 조회](docs/features/naver-ad-performance.md) | `naver-ad-performance` | 네이버 검색광고 캠페인/광고그룹/키워드의 노출수·클릭수·광고비·CTR·CPC·전환수 조회, 연관키워드·월간 조회수 도구 (읽기 전용, 로컬 실행 전용) |
 | [카카오싱크 간편가입 설정](docs/features/kakao-sync-signup.md) | `kakao-sync-signup` | 카카오디벨로퍼스 콘솔·카카오비즈니스에서 카카오싱크 간편가입·카카오톡 채널 연결·동의항목 심사를 설정하고 `precheck.py` 사전 점검·민감정보 마스킹 캡처를 지원 |
@@ -147,7 +150,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [부정당제재업체 조회](docs/features/g2b-sanctioned-supplier.md) | `g2b-sanctioned-supplier` | 사업자번호로 나라장터 부정당제재(조회시점 유효 제재) 조회(공공데이터포털 API, 프록시 경유) |
 | [국방전자조달 공고 조회](docs/features/d2b-notice-search.md) | `d2b-notice-search` | 국방전자조달시스템(D2B) 공개 입찰공고 화면을 Aside Browser 우선으로 조회하고 공고건명·공고구분·날짜·G2B공고번호·발주기관 조건으로 검색 |
 | [S2B 학교장터 공고 조회](docs/features/s2b-notice-search.md) | `s2b-notice-search` | S2B 학교장터 공개 고객 공고/견적요청 화면을 브라우저 우선으로 조회하고 목록·상세 HTML fixture를 파싱 |
-| [보임 업체·입찰 찾기](docs/features/boim-business-search.md) | `boim-business-search` | 지역×업종·상호로 전국 업체, 품명으로 공공 조달 실적 업체, 낱말로 진행 중 공공기관 입찰 공고(나라장터·국방전자조달·LH·한국수자원공사·누리장터)를 한 번에 조회(보임 공개 검색, 무인증) |
+| [보임 업체 찾기](docs/features/boim-business-search.md) | `boim-business-search` | 지역×업종·상호로 전국 업체, 업체가 직접 등록한 업체 카드, 전통시장·장날을 한 번에 조회(보임 공개 검색, 무인증) |
 | [전기차 보조금 현황 조회](docs/features/ev-subsidy-status.md) | `ev-subsidy-status` | 지자체별 전기차 민간공고·접수·출고·출고잔여 대수와 모델별 보조금 조회 |
 
 ### 🧑‍💼 채용·일자리
@@ -172,7 +175,8 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [국가데이터처 KOSIS 통계 조회](docs/features/kosis-stats.md) | `kosis-stats` | 국가데이터처가 운영하는 KOSIS(국가통계포털) Open API로 통계표 검색·메타·데이터·대용량 자료 조회 (조회 전용) |
 | [한국은행 ECOS 경제통계 조회](docs/features/bok-ecos-stats.md) | `bok-ecos-stats` | 한국은행 ECOS Open API로 기준금리·환율·소비자물가지수·통화량 시계열과 100대 핵심지표 조회 |
 | [한·미 국채시장 분석](docs/features/government-bond-analysis.md) | `government-bond-analysis` | 한국·미국 국채 금리와 커브 변화, 같은 관측일의 10년 금리차, 공식 입찰·통화정책 일정을 검증해 고정된 형식으로 정리 |
-| [멀티에셋 모닝 브리핑](docs/features/multi-asset-morning-briefing.md) | `multi-asset-morning-briefing` | 미국·한국 최근 완료 세션을 독립 확인하고 글로벌 주식·금리·FX·원자재·변동성과 한국 전달 경로, 향후 5거래일 일정을 근거 링크가 있는 7개 섹션으로 작성 (로그인·API 키 불필요) |
+| [멀티에셋 모닝 브리핑](docs/features/macro-morning-briefing.md) | `macro-morning-briefing` | 미국·한국 최근 완료 세션을 독립 확인하고 글로벌 주식·금리·FX·원자재·변동성과 한국 전달 경로, 향후 5거래일 일정을 근거 링크가 있는 7개 섹션으로 작성 (로그인·API 키 불필요) |
+| [매크로 주간 브리핑](docs/features/macro-weekly-briefing.md) | `macro-weekly-briefing` | 미국·한국 거래 캘린더별 주간 완료 세션을 독립 판별해 글로벌 금리·증시·FX·원자재와 한국 시장, 차주 일정을 참고 출처가 포함된 고정 6개 섹션으로 작성 (로그인·API 키 불필요) |
 | [사건별 시장반응 리서치](docs/features/market-event-impact.md) | `market-event-impact` | GS Quant의 event_study·event_impact_analysis·CalendarAlignment 구조에서 영감을 받아 정례·비정형 사건의 핵심 변화와 시장 해석, 교차자산 전달경로를 조사하고 이벤트 스터디는 보조 증거로 제시하며 유사사례·다음 촉매까지 정리 (로그인·API 키 불필요) |
 
 ### 💊 건강·의료
@@ -208,7 +212,6 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | --- | --- | --- |
 | [KAMIS 농수축산물 가격 조회](docs/features/kamis-food-price.md) | `kamis-food-price` | KAMIS 공식 농수축산물 도매·소매 가격과 기간 비교값 조회 (프록시 경유) |
 | [근처 술집 조회](docs/features/kakao-bar-nearby.md) | `kakao-bar-nearby` | 현재 위치 기준 영업 상태·메뉴·좌석·전화번호가 포함된 근처 술집 조회 |
-| [올라포케 역삼 포케](docs/features/hola-poke-yeoksam.md) | `hola-poke-yeoksam` | 올라포케 역삼점 메뉴, 매장 정보, 이벤트 참여 흐름 안내 |
 | [BC카드 eat.pl 맛집 검색](docs/features/bccard-eatpl-search.md) | `bccard-eatpl-search` | 지역·역·동네 기준 맛집·음식점·카페 검색. 최근 1개월 결제 데이터 기반 매출 상위와 상세 링크 |
 | [헤이유미 예약 가능한 맛집 검색·식당 예약](docs/features/heyyumi.md) | `heyyumi` | 구글 로그인 한 번(키 불필요)으로 지역·메뉴·조건별 식당·카페 검색, 예약 요청과 매장 수락/거절 확인, 실시간 자리·웨이팅 문의. 외국어로 물어도 된다 |
 
@@ -244,6 +247,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | 할 수 있는 일 | 스킬 이름 | 설명 |
 | --- | --- | --- |
 | [장학금 검색 및 조회](docs/features/korean-scholarship-search.md) | `korean-scholarship-search` | 한국장학재단·전국 대학교·재단·기업 장학 공고를 검색해 금액·자격·지원구간·링크를 정리하고 KST 기준 현재 날짜 마감 상태와 조건별 필터링까지 제공 |
+| [공모아뷰 공모전·대외활동 조회](docs/features/gongmoaview-contests.md) | `gongmoaview-contests` | 공모아뷰 공식 원격 MCP 서버를 인증 없이 직접 호출해 접수 중인 공모전·대외활동·교육 공고를 유형·분야·대상·마감·지역·상금 조건으로 검색하고 공고 한 건의 접수 기간·대상·상금·주최를 조회 |
 | [학교 급식 식단 조회](docs/features/k-schoollunch-menu.md) | `k-schoollunch-menu` | 교육청·학교명으로 NEIS 학교 검색·급식 식단 조회 |
 | [도서관 도서 조회](docs/features/library-book-search.md) | `library-book-search` | 도서관 정보나루 기반 도서 검색, 상세, 소장 도서관, 도서관별 소장 여부 조회 |
 | [KERIS/RISS 학술자료 검색](docs/features/keris-academic-search.md) | `keris-academic-search` | 학위논문·국내외 학술논문·단행본·연구보고서·학술지 메타데이터와 원문 가능 표시 조회 |
