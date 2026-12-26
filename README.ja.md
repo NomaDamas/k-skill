@@ -140,7 +140,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [不正当制裁業者の照会](docs/features/g2b-sanctioned-supplier.md) | `g2b-sanctioned-supplier` | 事業者番号でNara Marketの不正当制裁（照会時点で有効な制裁）を照会します（公共データポータル API、プロキシ経由） |
 | [国防電子調達の公告照会](docs/features/d2b-notice-search.md) | `d2b-notice-search` | 国防電子調達システム（D2B）の公開入札公告画面をAside Browser優先で照会し、公告件名・公告区分・日付・G2B公告番号・発注機関の条件で検索します |
 | [S2B学校市場（학교장터）公告照会](docs/features/s2b-notice-search.md) | `s2b-notice-search` | S2B学校市場の公開顧客公告/見積依頼画面をブラウザ優先で照会し、一覧・詳細のHTML fixtureをパースします |
-| [Boim（보임）の業者・入札探し](docs/features/boim-business-search.md) | `boim-business-search` | 地域×業種・商号で全国の業者、品名で公共調達実績のある業者、単語で進行中の公共機関入札公告（Nara Market・国防電子調達・LH・韓国水資源公社・Nuri市場（누리장터））を一括で照会します（Boim公開検索、認証不要） |
+| [Boim（보임）の業者探し](docs/features/boim-business-search.md) | `boim-business-search` | 地域×業種・商号で全国の業者、事業者が自ら登録した業者カード、伝統市場・市日を一括で照会します（Boim公開検索、認証不要） |
 | [電気自動車補助金の状況照会](docs/features/ev-subsidy-status.md) | `ev-subsidy-status` | 自治体別のEV民間公告・受付・出庫・出庫残台数とモデル別補助金を照会します |
 
 ### 🧑‍💼 採用・求人
