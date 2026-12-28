@@ -1716,8 +1716,8 @@ test("korean-cinema-search skill documents the upstream daiso CLI flow for Korea
     assert.match(doc, /--playDate <YYYYMMDD>/);
     assert.match(doc, /\/api\/cgv\/movies --keyword 강남 --playDate <YYYYMMDD> --json/);
     assert.match(doc, /\/api\/cgv\/timetable --keyword 강남 --playDate <YYYYMMDD> --json/);
-    assert.match(doc, /\/api\/megabox\/seats --keyword 코엑스 --playDate <YYYYMMDD> --limit 10 --json/);
-    assert.match(doc, /\/api\/lottecinema\/seats --keyword 월드타워 --playDate <YYYYMMDD> --limit 10 --json/);
+    assert.match(doc, /\/api\/megabox\/seats --theaterId 1351 --playDate <YYYYMMDD> --limit 10 --json/);
+    assert.match(doc, /\/api\/lottecinema\/seats --theaterId 1016 --playDate <YYYYMMDD> --limit 10 --json/);
     assert.match(doc, /CGV/);
     assert.match(doc, /메가박스/);
     assert.match(doc, /롯데시네마/);
@@ -1740,6 +1740,78 @@ test("korean-cinema-search skill documents the upstream daiso CLI flow for Korea
   assert.match(featureDoc, /브라우저 사용 스킬/);
   assert.match(featureDoc, /로그인·예매·결제[\s\S]*진행하지 않는다/);
   assert.match(featureDoc, /공식 웹사이트에서도[\s\S]*우회하지/);
+});
+
+test("korean-cinema-search documents the keyless local daiso flow after the public remote server retired", () => {
+  const skill = read(path.join("korean-cinema-search", "SKILL.md"));
+  const featureDoc = read(path.join("docs", "features", "korean-cinema-search.md"));
+  const install = read(path.join("docs", "install.md"));
+  const quickstart = findSection(install, "### `korean-cinema-search` upstream CLI quickstart");
+
+  for (const doc of [skill, featureDoc]) {
+    assert.match(doc, /mcp\.aka\.page[^\n]*운영을 종료/);
+    assert.match(doc, /Node\.js 22 이상/);
+    assert.match(doc, /npx --yes daiso@2 health/);
+    assert.match(doc, /fetch failed/);
+    assert.match(doc, /kakao-map/);
+    assert.match(doc, /\/api\/megabox\/theaters --lat <위도> --lng <경도> --limit 5 --json/);
+    assert.match(doc, /\/api\/lottecinema\/theaters --lat <위도> --lng <경도> --limit 5 --json/);
+    assert.match(doc, /\/api\/cgv\/theaters --regionCode 01 --json/);
+    assert.match(doc, /\/api\/cgv\/timetable --theaterCode 0013 --playDate <YYYYMMDD> --json/);
+    assert.match(doc, /daiso setup kakao/);
+    assert.match(doc, /위치를 좌표로 변환하지 못했습니다/);
+    assert.match(doc, /KAKAO_REST_API_KEY/);
+    assert.match(doc, /\| CGV \|[^\n]*theaterCode/);
+    assert.doesNotMatch(doc, /\| CGV \|[^\n]*theaterId/);
+    assert.doesNotMatch(doc, /`node` 20 권장/);
+  }
+
+  assert.match(quickstart, /Node\.js 22 이상/);
+  assert.match(quickstart, /npx --yes daiso@2 health/);
+  assert.match(quickstart, /\/api\/megabox\/seats --theaterId 1351 --playDate <YYYYMMDD> --limit 10 --json/);
+  assert.doesNotMatch(quickstart, /--keyword 코엑스/);
+  assert.doesNotMatch(quickstart, /--keyword 월드타워/);
+});
+
+test("olive-young-search documents the daiso remote retirement and the local HTTP 403 limit", () => {
+  const skill = read(path.join("olive-young-search", "SKILL.md"));
+  const featureDoc = read(path.join("docs", "features", "olive-young-search.md"));
+  const install = read(path.join("docs", "install.md"));
+  const quickstart = findSection(install, "### `olive-young-search` upstream CLI quickstart");
+
+  for (const doc of [skill, featureDoc, quickstart]) {
+    assert.match(doc, /mcp\.aka\.page[^\n]*운영을 종료/);
+    assert.match(doc, /Node\.js 22 이상/);
+    assert.match(doc, /npx --yes daiso@2 health/);
+    assert.match(doc, /HTTP 403/);
+  }
+
+  for (const doc of [skill, featureDoc]) {
+    assert.doesNotMatch(doc, /Node 20 LTS/);
+    assert.doesNotMatch(doc, /`node` 20 권장/);
+    assert.match(doc, /재시도를 멈추/);
+  }
+});
+
+test("docs/sources.md marks the retired daiso public endpoints", () => {
+  const sources = read(path.join("docs", "sources.md"));
+
+  for (const route of [
+    "oliveyoung/stores",
+    "oliveyoung/products",
+    "oliveyoung/inventory",
+    "cgv/theaters",
+    "cgv/movies",
+    "cgv/timetable",
+    "megabox/theaters",
+    "megabox/movies",
+    "megabox/seats",
+    "lottecinema/theaters",
+    "lottecinema/movies",
+    "lottecinema/seats",
+  ]) {
+    assert.match(sources, new RegExp(`https://mcp\\.aka\\.page/api/${escapeRegex(route)}[^\\n]*운영 종료`));
+  }
 });
 
 test("repository docs advertise the bunjang-search skill across the documented surfaces", () => {
