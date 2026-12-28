@@ -164,21 +164,21 @@
 - 마켓컬리 상품 상세 페이지 예시: https://www.kurly.com/goods/5063110
 - olive-young / multi-retail upstream repo (`hmmhmmhm/daiso-mcp`): https://github.com/hmmhmmhm/daiso-mcp
 - olive-young CLI package (`daiso`): https://www.npmjs.com/package/daiso
-- olive-young stores API: https://mcp.aka.page/api/oliveyoung/stores
-- olive-young products API: https://mcp.aka.page/api/oliveyoung/products
-- olive-young inventory API: https://mcp.aka.page/api/oliveyoung/inventory
-- daiso/olive-young public MCP endpoint: https://mcp.aka.page/mcp
+- olive-young stores API: https://mcp.aka.page/api/oliveyoung/stores (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- olive-young products API: https://mcp.aka.page/api/oliveyoung/products (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- olive-young inventory API: https://mcp.aka.page/api/oliveyoung/inventory (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- daiso/olive-young public MCP endpoint: https://mcp.aka.page/mcp (2026-12 운영 종료, 로컬 `daiso mcp --stdio` 로 대체)
 - korean-cinema upstream repo (`hmmhmmhm/daiso-mcp`): https://github.com/hmmhmmhm/daiso-mcp
 - korean-cinema CLI package (`daiso`): https://www.npmjs.com/package/daiso
-- CGV theaters API: https://mcp.aka.page/api/cgv/theaters
-- CGV movies API: https://mcp.aka.page/api/cgv/movies
-- CGV timetable API: https://mcp.aka.page/api/cgv/timetable
-- Megabox theaters API: https://mcp.aka.page/api/megabox/theaters
-- Megabox movies API: https://mcp.aka.page/api/megabox/movies
-- Megabox seats API: https://mcp.aka.page/api/megabox/seats
-- Lotte Cinema theaters API: https://mcp.aka.page/api/lottecinema/theaters
-- Lotte Cinema movies API: https://mcp.aka.page/api/lottecinema/movies
-- Lotte Cinema seats API: https://mcp.aka.page/api/lottecinema/seats
+- CGV theaters API: https://mcp.aka.page/api/cgv/theaters (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- CGV movies API: https://mcp.aka.page/api/cgv/movies (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- CGV timetable API: https://mcp.aka.page/api/cgv/timetable (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- Megabox theaters API: https://mcp.aka.page/api/megabox/theaters (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- Megabox movies API: https://mcp.aka.page/api/megabox/movies (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- Megabox seats API: https://mcp.aka.page/api/megabox/seats (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- Lotte Cinema theaters API: https://mcp.aka.page/api/lottecinema/theaters (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- Lotte Cinema movies API: https://mcp.aka.page/api/lottecinema/movies (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- Lotte Cinema seats API: https://mcp.aka.page/api/lottecinema/seats (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
 - Coupang Partners Open API HMAC signature documentation: https://developers.coupangcorp.com/hc/en-us/articles/360033461914-Creating-HMAC-Signature
 - 오늘의집 오늘의딜 공개 페이지: https://ohou.se/commerces/today_deals
 - 오늘의집 오늘의딜 canonical/OG URL: https://store.ohou.se/today_deals

@@ -26,12 +26,14 @@ upstream 원본 [`hmmhmmhm/daiso-mcp`](https://github.com/hmmhmmhm/daiso-mcp) �
 
 이 저장소는 원본 MCP 서버 코드를 vendoring 하지 않는다. 대신 **MCP 서버를 Claude Code에 직접 설치하지 않고 CLI 형태로 먼저 확인하는 경로**를 기본값으로 둔다.
 
+upstream 은 2026-12 에 공개 원격 서버(`https://mcp.aka.page`)의 운영을 종료했다. `daiso` 2.x 는 사용자 PC 에서 올리브영에 직접 요청하는데, 2026-12-28 확인 기준 매장·상품 조회가 올리브영 접근 제한으로 `HTTP 403` 을 반환한다. 403 이면 재시도를 멈추고 올리브영 공식 앱·웹에서 확인하라고 안내한다.
+
 핵심 조회 경로:
 
 - 매장 검색: `/api/oliveyoung/stores`
 - 상품 검색: `/api/oliveyoung/products`
 - 재고 확인: `/api/oliveyoung/inventory`
-- health check: `npx --yes daiso health`
+- health check: `npx --yes daiso@2 health`
 
 ## When to use
 
@@ -49,34 +51,34 @@ upstream 원본 [`hmmhmmhm/daiso-mcp`](https://github.com/hmmhmmhm/daiso-mcp) �
 ## Prerequisites
 
 - 인터넷 연결
-- `node` 20 권장 (`hmmhmmhm/daiso-mcp` 2026-04-05 기준 `engines.node` 는 `>=20 <21`)
+- Node.js 22 이상 (`daiso` 2.x 의 `engines.node` 는 `>=22`)
 - `npx` 또는 `npm`
 - 필요하면 `git`
 
-Node 22에서도 로컬 smoke test는 성공했지만 `EBADENGINE` 경고가 보여서, **안정 경로는 Node 20 LTS** 로 본다.
+명령은 `daiso@2` 로 고정한다. 전역에 1.x 가 설치된 PC 에서는 버전 없는 `npx --yes daiso` 가 그 1.x 를 실행해 종료된 원격 서버로 요청한다.
 
 ## Preferred setup: CLI first, not direct MCP install
 
-가장 빠른 경로는 MCP 연결부터 하지 않고 upstream CLI로 공개 endpoint를 확인하는 것이다.
+가장 빠른 경로는 MCP 연결부터 하지 않고 upstream CLI로 확인하는 것이다.
 
 ```bash
-npx --yes daiso health
-npx --yes daiso get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
-npx --yes daiso get /api/oliveyoung/products --keyword 선크림 --size 5 --json
-npx --yes daiso get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword 명동 --size 5 --json
+npx --yes daiso@2 health
+npx --yes daiso@2 get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
+npx --yes daiso@2 get /api/oliveyoung/products --keyword 선크림 --size 5 --json
+npx --yes daiso@2 get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword 명동 --size 5 --json
 ```
 
 반복 사용이면 전역 설치도 가능하다.
 
 ```bash
-npm install -g daiso
+npm install -g daiso@2
 export NODE_PATH="$(npm root -g)"
 daiso health
 ```
 
 ## Fallback: clone the original repository and run the same CLI locally
 
-public endpoint 재시도나 버전 고정이 필요하면 원본 저장소를 clone 해서 build 결과물 `dist/bin.js` 를 `node` 로 직접 실행한다.
+버전 고정이나 원본 확인이 필요하면 원본 저장소를 clone 해서 build 결과물 `dist/bin.js` 를 `node` 로 직접 실행한다.
 clone checkout 안에서는 `npx daiso ...` 가 `Permission denied` 로 실패할 수 있으므로, local fallback은 아래 경로를 기본으로 둔다.
 
 ```bash
@@ -106,16 +108,18 @@ node dist/bin.js get /api/oliveyoung/inventory --keyword 선크림 --storeKeywor
 
 ## Workflow
 
-### 1. Check server health
+### 1. Check health
 
 ```bash
-npx --yes daiso health
+npx --yes daiso@2 health
 ```
+
+`mode: local` 이면 로컬 실행이다.
 
 ### 2. Resolve nearby stores
 
 ```bash
-npx --yes daiso get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
+npx --yes daiso@2 get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
 ```
 
 매장 후보가 여러 개면 상위 2~3개만 요약하고 다시 확인받는다.
@@ -123,7 +127,7 @@ npx --yes daiso get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
 ### 3. Resolve product candidates
 
 ```bash
-npx --yes daiso get /api/oliveyoung/products --keyword 선크림 --size 5 --json
+npx --yes daiso@2 get /api/oliveyoung/products --keyword 선크림 --size 5 --json
 ```
 
 상품 후보가 많으면 `goodsNumber`, 가격, 이미지 URL, `inStock` 여부를 함께 짧게 정리한다.
@@ -131,7 +135,7 @@ npx --yes daiso get /api/oliveyoung/products --keyword 선크림 --size 5 --json
 ### 4. Check inventory for the chosen area/store keyword
 
 ```bash
-npx --yes daiso get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword 명동 --size 5 --json
+npx --yes daiso@2 get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword 명동 --size 5 --json
 ```
 
 응답의 `inventory.products[].storeInventory.stores[]` 안에서 다음 값을 우선 본다.
@@ -162,7 +166,9 @@ npx --yes daiso get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword
 
 ## Failure modes
 
-- public endpoint는 upstream 내부 수집 경로(Zyte 의존) 사정으로 간헐적인 5xx/503을 줄 수 있다.
+- `올리브영 직접 요청 실패 (HTTP 403)`: 올리브영이 로컬 직접 요청을 막은 것이다. 재시도를 멈추고 올리브영 공식 앱·웹에서 확인하라고 안내한다. 조회 실패를 품절로 말하지 않는다.
+- `서버 상태 확인 중 오류 발생: fetch failed`: 전역에 설치된 `daiso` 1.x 가 종료된 원격 서버로 요청한 것이다. `npx --yes daiso@2 ...` 로 실행하거나 `npm install -g daiso@2` 로 올린다.
+- 그 밖의 5xx/503 은 한두 번 재시도한다.
 - 지역 키워드가 너무 넓으면 멀리 떨어진 동명이점 매장이 섞일 수 있다.
 - 인기 상품은 검색 결과가 많아 상위 몇 개만 먼저 확인받는 편이 안전하다.
 - 재고 수량은 시점 차이로 실제 방문 시 달라질 수 있다.
@@ -171,4 +177,5 @@ npx --yes daiso get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword
 
 - 원본 프로젝트: `https://github.com/hmmhmmhm/daiso-mcp`
 - npm package: `https://www.npmjs.com/package/daiso`
+- 로컬 전환 안내: `https://github.com/hmmhmmhm/daiso-mcp/blob/main/docs/local-cli-migration.md`
 - 이 저장소는 upstream 코드를 vendoring 하지 않고 skill/docs만 유지한다.

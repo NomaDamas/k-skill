@@ -248,17 +248,18 @@ curl -fsS --get 'https://k-skill-proxy.nomadamas.org/v1/korean-stock/base-info' 
 `olive-young-search` 는 upstream 원본 [`hmmhmmhm/daiso-mcp`](https://github.com/hmmhmmhm/daiso-mcp) / npm package [`daiso`](https://www.npmjs.com/package/daiso) 를 그대로 사용한다.
 
 - 기본 경로는 **MCP 서버 직접 설치가 아니라 CLI first** 다.
-- 가장 빠른 smoke test 는 `npx --yes daiso health`
-- 재고/매장/상품 조회는 `npx --yes daiso get /api/oliveyoung/...`
-- public endpoint는 upstream 수집 상태에 따라 간헐적인 `5xx/503` 이 날 수 있으니 먼저 한두 번 재시도한다.
-- 반복 사용이면 `npm install -g daiso`
+- upstream 은 2026-12 에 공개 원격 서버(`https://mcp.aka.page`)의 운영을 종료했다. `daiso` 2.x 는 Node.js 22 이상에서 로컬로 실행하고, 전역 1.x 가 먼저 잡히지 않도록 `daiso@2` 로 버전을 고정한다.
+- 가장 빠른 smoke test 는 `npx --yes daiso@2 health`
+- 재고/매장/상품 조회는 `npx --yes daiso@2 get /api/oliveyoung/...`
+- 로컬 직접 요청은 올리브영 접근 제한으로 `HTTP 403` 이 날 수 있다. 403 이면 재시도를 멈추고 올리브영 공식 앱·웹에서 확인하라고 안내한다. 그 밖의 `5xx/503` 은 한두 번 재시도한다.
+- 반복 사용이면 `npm install -g daiso@2`
 - 재시도 후에도 불안정하거나 버전 고정/원본 확인이 필요하면 `git clone https://github.com/hmmhmmhm/daiso-mcp.git && cd daiso-mcp && npm install && npm run build` clone fallback으로 전환한 뒤 `node dist/bin.js ...` 로 실행한다. clone checkout 안에서 `npx daiso ...` 는 `Permission denied` 로 실패할 수 있다.
 
 ```bash
-npx --yes daiso health
-npx --yes daiso get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
-npx --yes daiso get /api/oliveyoung/products --keyword 선크림 --size 5 --json
-npx --yes daiso get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword 명동 --size 5 --json
+npx --yes daiso@2 health
+npx --yes daiso@2 get /api/oliveyoung/stores --keyword 명동 --limit 5 --json
+npx --yes daiso@2 get /api/oliveyoung/products --keyword 선크림 --size 5 --json
+npx --yes daiso@2 get /api/oliveyoung/inventory --keyword 선크림 --storeKeyword 명동 --size 5 --json
 ```
 
 clone fallback 예시:
@@ -279,22 +280,24 @@ node dist/bin.js get /api/oliveyoung/inventory --keyword 선크림 --storeKeywor
 `korean-cinema-search` 는 upstream 원본 [`hmmhmmhm/daiso-mcp`](https://github.com/hmmhmmhm/daiso-mcp) / npm package [`daiso`](https://www.npmjs.com/package/daiso) 를 그대로 사용한다.
 
 - 기본 경로는 **MCP 서버 직접 설치가 아니라 CLI first** 다.
-- 가장 빠른 smoke test 는 `npx --yes daiso health`
+- upstream 은 2026-12 에 공개 원격 서버(`https://mcp.aka.page`)의 운영을 종료했다. `daiso` 2.x 는 Node.js 22 이상에서 로컬로 실행하고, 전역 1.x 가 먼저 잡히지 않도록 `daiso@2` 로 버전을 고정한다.
+- 가장 빠른 smoke test 는 `npx --yes daiso@2 health`
 - CGV, 메가박스, 롯데시네마의 영화관, 상영작, 시간표, 잔여석 조회를 다룬다.
+- 키 없이 지명 키워드를 좌표로 바꿀 수 없으므로 메가박스·롯데시네마는 `kakao-map` 스킬로 구한 좌표(`--lat --lng`)나 `--theaterId` 로, CGV 는 공식 지점명이나 `--regionCode` 목록의 `--theaterCode` 로 조회한다. 카카오 키가 있으면 `daiso setup kakao` 로 키워드 검색을 쓸 수 있다.
 - 날짜가 있는 요청은 Asia/Seoul 기준 `YYYYMMDD` 로 바꿔 `--playDate <YYYYMMDD>` 를 명시한다.
 - 예매와 결제는 자동화하지 않는다.
-- 반복 사용이면 `npm install -g daiso`
-- public endpoint는 upstream 상태에 따라 간헐적인 `5xx/503` 이 날 수 있으니 먼저 한두 번 재시도한다.
+- 반복 사용이면 `npm install -g daiso@2`
+- 영화관 원본 상태에 따라 간헐적인 `5xx/503` 이 날 수 있으니 먼저 한두 번 재시도한다.
 - 재시도 후에도 불안정하거나 버전 고정/원본 확인이 필요하면 `git clone https://github.com/hmmhmmhm/daiso-mcp.git && cd daiso-mcp && npm install && npm run build` clone fallback으로 전환한 뒤 `node dist/bin.js ...` 로 실행한다.
 
 ```bash
-npx --yes daiso health
-npx --yes daiso get /api/cgv/theaters --keyword 강남 --limit 5 --json
-npx --yes daiso get /api/cgv/timetable --keyword 강남 --playDate <YYYYMMDD> --json
-npx --yes daiso get /api/megabox/theaters --keyword 코엑스 --limit 5 --json
-npx --yes daiso get /api/megabox/seats --keyword 코엑스 --playDate <YYYYMMDD> --limit 10 --json
-npx --yes daiso get /api/lottecinema/theaters --keyword 월드타워 --limit 5 --json
-npx --yes daiso get /api/lottecinema/seats --keyword 월드타워 --playDate <YYYYMMDD> --limit 10 --json
+npx --yes daiso@2 health
+npx --yes daiso@2 get /api/cgv/theaters --keyword 강남 --limit 5 --json
+npx --yes daiso@2 get /api/cgv/timetable --keyword 강남 --playDate <YYYYMMDD> --json
+npx --yes daiso@2 get /api/megabox/theaters --lat <위도> --lng <경도> --limit 5 --json
+npx --yes daiso@2 get /api/megabox/seats --theaterId 1351 --playDate <YYYYMMDD> --limit 10 --json
+npx --yes daiso@2 get /api/lottecinema/theaters --lat <위도> --lng <경도> --limit 5 --json
+npx --yes daiso@2 get /api/lottecinema/seats --theaterId 1016 --playDate <YYYYMMDD> --limit 10 --json
 ```
 
 clone fallback 예시:
