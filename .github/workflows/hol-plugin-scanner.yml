@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: hashgraph-online/ai-plugin-scanner-action@9b169fc65d09b24726b66d70b3563ab563158b58 # v1.2.816
+      - uses: hashgraph-online/ai-plugin-scanner-action@03e3ce845dda231f2da28b0ce7e46ef660956d22 # v1.2.831
         with:
           plugin_dir: "."
           min_score: 75
