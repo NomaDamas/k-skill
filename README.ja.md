@@ -31,7 +31,7 @@ npx --yes skills add NomaDamas/k-skill --all -g
 # 特定のスキルのみインストール
 npx --yes skills add NomaDamas/k-skill --skill railway-timetable -g
 
-# CLIが古い場合は更新し、Vercel Agent Skillsを含むすべてのコーディングエージェントスキルも併せて更新
+# CLI と、このリポジトリからグローバルにインストールしたスキルのみを更新
 npx -y @nomadamas/k-skill@0 update
 ```
 

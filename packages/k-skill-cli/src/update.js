@@ -84,7 +84,9 @@ function lookupLatest(spawn) {
 }
 
 function refreshSkills(spawn) {
-  const result = spawn("npx", ["--yes", "skills", "add", SKILLS_SOURCE, "--all", "-g"], {
+  // Require source filtering and JSON reports even if the project has an older skills binary.
+  const args = ["--yes", "skills@^1.12.1", "update", "-g", "--source", SKILLS_SOURCE, "-y", "--json"];
+  const result = spawn("npx", args, {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -92,7 +94,27 @@ function refreshSkills(spawn) {
     return { status: "failed", detail: result.error.message };
   }
   if ((result.status ?? 1) === 0) {
-    return { status: "refreshed" };
+    let entries;
+    try {
+      entries = JSON.parse(result.stdout);
+    } catch {
+      return { status: "failed", detail: "Invalid skills update report" };
+    }
+    if (!Array.isArray(entries)) return { status: "failed", detail: "Invalid skills update report" };
+    if (entries.length === 0) {
+      return { status: "skipped", detail: `No tracked global skills from ${SKILLS_SOURCE}` };
+    }
+    const counts = { updated: 0, up_to_date: 0, skipped: 0 };
+    for (const entry of entries) {
+      if (typeof entry?.status !== "string" || !Object.hasOwn(counts, entry.status)) {
+        return { status: "failed", detail: "Unexpected skills update result" };
+      }
+      counts[entry.status] += 1;
+    }
+    return {
+      status: counts.skipped === entries.length ? "skipped" : "refreshed",
+      detail: `updated: ${counts.updated}, up to date: ${counts.up_to_date}, skipped: ${counts.skipped}`,
+    };
   }
   if (isMissingAgentFailure(result)) {
     return { status: "skipped", detail: spawnOutput(result).trim() };

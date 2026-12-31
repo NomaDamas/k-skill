@@ -27,7 +27,7 @@ function usage() {
     "  files <skill>      Print local paths of the skill's bundled helper files",
     "  list               List bundled skills",
     "  version            Print the installed CLI version",
-    "  update             Update this CLI if outdated and refresh all coding-agent skills",
+    "  update             Update this CLI and tracked global skills from NomaDamas/k-skill",
     "",
     "Options:",
     "  -h, --help         Show this help",

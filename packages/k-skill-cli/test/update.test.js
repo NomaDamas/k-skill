@@ -33,7 +33,7 @@ function mockSpawn(handler) {
   return spawn;
 }
 
-function npmView(version) {
+function npmView(version, report = '[{"status":"up_to_date"}]') {
   return (call) => {
     if (call.command === "npm" && call.args[0] === "view") {
       return { stdout: `${version}\n` };
@@ -42,7 +42,7 @@ function npmView(version) {
       return { stdout: "updated\n" };
     }
     if (call.command === "npx") {
-      return { stdout: "skills refreshed\n" };
+      return { stdout: report };
     }
     return { status: 1, stderr: `unexpected spawn ${call.command} ${call.args.join(" ")}` };
   };
@@ -55,7 +55,7 @@ test("isGlobalInstall distinguishes global, npx, and local checkouts", () => {
   assert.equal(isGlobalInstall(""), false);
 });
 
-test("runUpdate updates an outdated global CLI then refreshes all-agent skills", () => {
+test("runUpdate refreshes only global installs from this source after updating the CLI", () => {
   const spawn = mockSpawn(npmView("0.9.0"));
 
   const result = runUpdate({
@@ -73,7 +73,45 @@ test("runUpdate updates an outdated global CLI then refreshes all-agent skills",
   assert.deepEqual(spawn.calls[0].args, ["view", `${PACKAGE_NAME}@0`, "version"]);
   assert.deepEqual(spawn.calls[1].args, ["install", "-g", `${PACKAGE_NAME}@0`]);
   assert.equal(spawn.calls[2].command, "npx");
-  assert.deepEqual(spawn.calls[2].args, ["--yes", "skills", "add", SKILLS_SOURCE, "--all", "-g"]);
+  assert.deepEqual(spawn.calls[2].args, [
+    "--yes", "skills@^1.12.1", "update", "-g", "--source", SKILLS_SOURCE, "-y", "--json",
+  ]);
+});
+
+test("runUpdate leaves an empty selection alone and never falls back to add", () => {
+  const spawn = mockSpawn(npmView("0.8.0", "[]"));
+  const result = runUpdate({ currentVersion: "0.8.0", argv1: NPX_BIN, spawn });
+  assert.equal(result.ok, true);
+  assert.equal(result.skills.status, "skipped");
+  assert.equal(spawn.calls.length, 2);
+  assert.equal(spawn.calls[1].args.includes("add"), false);
+});
+
+test("runUpdate distinguishes updated, current and skipped installs without listing names", () => {
+  const entries = [{ name: "private-name", status: "updated" }, { status: "up_to_date" }, { status: "skipped" }];
+  const spawn = mockSpawn(npmView("0.8.0", JSON.stringify(entries)));
+  const result = runUpdate({ currentVersion: "0.8.0", argv1: LOCAL_BIN, spawn });
+  assert.equal(result.ok, true);
+  assert.match(formatUpdate(result), /updated: 1, up to date: 1, skipped: 1/);
+  assert.doesNotMatch(formatUpdate(result), /private-name/);
+});
+
+test("runUpdate does not claim success for an unreadable update report", () => {
+  for (const report of ["invalid", "{}", "[null]", '[{"status":["updated"]}]', '[{"status":"failed"}]']) {
+    const spawn = mockSpawn(npmView("0.8.0", report));
+    const result = runUpdate({ currentVersion: "0.8.0", argv1: NPX_BIN, spawn });
+    assert.equal(result.ok, false);
+    assert.equal(result.skills.status, "failed");
+    assert.equal(spawn.calls.length, 2);
+  }
+});
+
+test("runUpdate reports skipped when none of the tracked skills could be updated", () => {
+  const spawn = mockSpawn(npmView("0.8.0", '[{"status":"skipped"}]'));
+  const result = runUpdate({ currentVersion: "0.8.0", argv1: NPX_BIN, spawn });
+  assert.equal(result.ok, true);
+  assert.equal(result.skills.status, "skipped");
+  assert.match(formatUpdate(result), /skipped: 1/);
 });
 
 test("runUpdate picks the newest version from multi-line npm view range output", () => {
@@ -91,7 +129,7 @@ test("runUpdate picks the newest version from multi-line npm view range output",
       return { stdout: "updated\n" };
     }
     if (call.command === "npx") {
-      return { stdout: "skills refreshed\n" };
+      return { stdout: '[{"status":"updated"}]\n' };
     }
     return { status: 1, stderr: `unexpected spawn ${call.command}` };
   });
