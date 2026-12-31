@@ -30,7 +30,7 @@ npx --yes skills add NomaDamas/k-skill --all -g
 # Install only a specific skill
 npx --yes skills add NomaDamas/k-skill --skill railway-timetable -g
 
-# If the CLI is out of date, update it, and update all coding agent skills including Vercel Agent Skills along with it
+# Update the CLI and only the global skills already tracked from this repository
 npx -y @nomadamas/k-skill@0 update
 ```
 

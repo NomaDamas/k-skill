@@ -150,7 +150,7 @@ npx -y @nomadamas/k-skill@0 instruct <skill-name>
 # 설치된 CLI 버전
 npx -y @nomadamas/k-skill@0 version
 
-# CLI가 뒤처져 있으면 갱신하고, Vercel Agent Skills를 포함한 모든 코딩 에이전트 스킬을 함께 갱신
+# CLI와 이 저장소에서 전역으로 설치한 스킬만 갱신
 npx -y @nomadamas/k-skill@0 update
 
 # 배포된 스킬 목록
@@ -191,8 +191,15 @@ k-skill exec kosis-stats scripts/run_kosis_stats.py -- --help
 k-skill read kosis-stats references/kosis-openapi-guide.md
 ```
 
-전역 설치는 필수가 아니다. 전역 설치를 사용하면 최신 호환 버전으로
-갱신할 때 `npx -y @nomadamas/k-skill@0 update` 또는 다음 명령을 다시 실행한다.
+CLI의 전역 설치는 선택 사항이다. `npx -y @nomadamas/k-skill@0 update`는
+Skills CLI가 `NomaDamas/k-skill`에서 전역 설치한 것으로 기록한 스킬만 갱신한다.
+선택하지 않은 스킬은 추가하지 않으며, 설치 기록이 없으면 스킬 갱신을 건너뛴다.
+새 스킬까지 모두 설치하려면 `npx --yes skills add NomaDamas/k-skill --all -g`를 직접 실행한다.
+
+스킬 갱신에는 [Skills CLI의 출처 필터](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update)를 사용한다.
+Skills CLI 1.12.1은 Node.js 22.20.0 이상을 지원한다.
+
+설치 변경 없이 버전만 확인하려면 `npx -y @nomadamas/k-skill@0 update --check`를 쓴다. CLI만 전역으로 갱신하려면 다음 명령을 다시 실행한다.
 
 ```bash
 npm install -g @nomadamas/k-skill@0
