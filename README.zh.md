@@ -98,6 +98,7 @@ npx -y @nomadamas/k-skill@0 update
 | [LH 认购公告查询](docs/features/lh-notice-search.md) | `lh-notice-search` | 按地区·状态·公告类型·关键词查询韩国土地住宅公社(LH)的租赁/销售/居住福利（新婚希望城）/土地/商铺公告，并以韩国标准时间(KST)显示是否截止 |
 | [SH 认购·住宅公告查询](docs/features/sh-notice-search.md) | `sh-notice-search` | 直接查询首尔住宅城市开发公社(SH)公开公告/通知公告板，按关键词·公告种类查看列表、详情正文、附件预览元数据 |
 | [法院拍卖不动产出售公告查询](docs/features/court-auction-notice-search.md) | `court-auction-notice-search` | 以出售日期·法院·期日/期间投标条件检索大法院拍卖信息(courtauction.go.kr)的不动产出售公告，展开案件编号·用途·地址·鉴定评估价·最低出售价格，并可用案件编号直接查询案件信息·标的明细·出售日期历史 |
+| [法院拍卖权利·成交价率核对](docs/features/court-auction-rights-check.md) | `court-auction-rights-check` | 无需认证直接调用 Sallim(살림)远程 MCP 服务器,按案件编号读取已收集的出售物件明细书关键栏目(最先顺位设定·买受人承受的权利·分配要求截止日),按规则核对注销基准权利与承租人对抗力,并查询按地区·流拍次数统计的成交价率(不提供原文 PDF,无密钥每日 30 次) |
 | [Daangn 房地产 (당근부동산) 搜索](docs/features/daangn-realty-search.md) | `daangn-realty-search` | 通过 Daangn 房地产公开网页数据表面，进行基于地区的房源搜索与详情查看 |
 
 ### ⚖️ 法律·公共

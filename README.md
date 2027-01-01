@@ -107,6 +107,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [LH 청약 공고문 조회](docs/features/lh-notice-search.md) | `lh-notice-search` | 한국토지주택공사(LH) 임대/분양/주거복지(신혼희망타운)/토지/상가 공고를 지역·상태·공고유형·키워드로 조회하고 마감 여부를 KST 기준으로 표시 |
 | [SH 청약·주택 공고문 조회](docs/features/sh-notice-search.md) | `sh-notice-search` | 서울주택도시개발공사(SH) 공개 공고/공지 게시판을 직접 조회해 키워드·공고 종류별 목록, 상세 본문, 첨부 미리보기 메타데이터 확인 |
 | [법원 경매 부동산 매각공고 조회](docs/features/court-auction-notice-search.md) | `court-auction-notice-search` | 대법원경매정보(courtauction.go.kr) 부동산 매각공고를 매각기일·법원·기일/기간 입찰 조건으로 검색해 사건번호·용도·주소·감정평가액·최저매각가격을 펼치고, 사건번호로 직접 사건정보·물건내역·매각기일이력을 조회 |
+| [법원 경매 권리·낙찰가율 확인](docs/features/court-auction-rights-check.md) | `court-auction-rights-check` | 살림(Sallim) 원격 MCP 서버를 인증 없이 직접 호출해 사건번호로 매각물건명세서 핵심 칸(최선순위 설정·인수 권리·배당요구종기) 수집본과 말소기준·임차인 대항력 규칙 대조, 지역·유찰 횟수별 낙찰가율을 조회 (원문 PDF 미제공, 키 없이 하루 30회) |
 | [당근부동산 검색](docs/features/daangn-realty-search.md) | `daangn-realty-search` | 당근부동산 공개 웹 데이터 표면으로 지역 기반 부동산 매물 검색과 상세 확인 |
 
 ### ⚖️ 법률·공공
