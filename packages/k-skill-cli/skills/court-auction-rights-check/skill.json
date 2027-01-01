@@ -1,0 +1,8 @@
+{
+  "name": "court-auction-rights-check",
+  "description": "법원경매 사건번호 하나로 매각물건명세서의 핵심 칸(최선순위 설정·매수인이 인수하는 권리·배당요구종기) 수집본을 읽고, 말소기준권리와 임차인 대항력을 규칙으로 대조하며, 지역·유찰 횟수별 낙찰가율을 조회한다. 살림(Sallim)이 운영하는 읽기 전용 원격 MCP 서버를 인증 없이 직접 호출한다. 원문 PDF는 제공하지 않는다.",
+  "profiles": [
+    "lookup"
+  ],
+  "frontmatter": "name: court-auction-rights-check\ndescription: 법원경매 사건번호 하나로 매각물건명세서의 핵심 칸(최선순위 설정·매수인이 인수하는 권리·배당요구종기) 수집본을 읽고, 말소기준권리와 임차인 대항력을 규칙으로 대조하며, 지역·유찰 횟수별 낙찰가율을 조회한다. 살림(Sallim)이 운영하는 읽기 전용 원격 MCP 서버를 인증 없이 직접 호출한다. 원문 PDF는 제공하지 않는다.\nlicense: MIT\nmetadata:\n  category: real-estate\n  locale: ko-KR\n  phase: v1"
+}

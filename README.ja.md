@@ -98,6 +98,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [LH請約公告文の照会](docs/features/lh-notice-search.md) | `lh-notice-search` | 韓国土地住宅公社（LH）の賃貸/分譲/住居福祉（新婚希望タウン）/土地/商業施設の公告を地域・状態・公告類型・キーワードで照会し、締切の有無をKST基準で表示します |
 | [SH請約・住宅公告文の照会](docs/features/sh-notice-search.md) | `sh-notice-search` | ソウル住宅都市開発公社（SH）の公開公告/通知掲示板を直接照会し、キーワード・公告種類別の一覧、詳細本文、添付プレビューのメタデータを確認します |
 | [裁判所競売の不動産売却公告照会](docs/features/court-auction-notice-search.md) | `court-auction-notice-search` | 大法院競売情報（courtauction.go.kr）の不動産売却公告を売却期日・裁判所・期日/期間の入札条件で検索し、事件番号・用途・住所・鑑定評価額・最低売却価格を展開します。事件番号で事件情報・物件内訳・売却期日履歴を直接照会します |
+| [裁判所競売の権利・落札価率の確認](docs/features/court-auction-rights-check.md) | `court-auction-rights-check` | Sallim(살림)のリモートMCPサーバーを認証なしで直接呼び出し、事件番号から売却物件明細書の主要項目(最先順位の設定・買受人が引き受ける権利・配当要求終期)の収集データ、抹消基準権利と賃借人対抗力のルール照合、地域・流札回数別の落札価率を照会します(原本PDFは提供なし、キーなしで1日30回) |
 | [Daangn不動産（당근부동산）検索](docs/features/daangn-realty-search.md) | `daangn-realty-search` | Daangn不動産の公開ウェブデータ表面で、地域ベースの不動産物件検索と詳細確認を行います |
 
 ### ⚖️ 法律・公共

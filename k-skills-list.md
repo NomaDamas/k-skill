@@ -20,6 +20,7 @@
 - **housing-subscription-reference** — 민영주택 청약가점·청약 예치금 기준 조회 (주택공급에 관한 규칙 별표 1·2)
 - **building-register-search** — 건축물대장 표제부 조회 (주소·PNU 기준)
 - **court-auction-notice-search** — 대법원경매정보 부동산 매각공고·사건 조회
+- **court-auction-rights-check** — 경매 사건의 명세서 핵심 칸·말소기준·임차인 대항력 대조, 지역 낙찰가율 조회 (살림 MCP, PDF 미제공)
 - **daangn-cars-search** — 당근중고차 지역·가격 조건 차량 검색/상세
 - **iros-registry-automation** — 인터넷등기소 등기사항증명서 발급 준비·브라우저 핸드오프
 
