@@ -60,7 +60,7 @@ If k-skill connects your agent to **Korean services**, the two below connect it 
 
 ## What Can It Do
 
-We've divided a total of 137 skills into categories by area of Korean daily life. Each area is organized in its own table below.
+We've divided a total of 138 skills into categories by area of Korean daily life. Each area is organized in its own table below.
 
 ### 🚉 Mobility, Transit & Travel
 
@@ -194,6 +194,7 @@ We've divided a total of 137 skills into categories by area of Korean daily life
 | [Daangn (당근) second-hand trading search](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | Search listings by keyword/region and view details via Daangn (당근) second-hand trading's publicly exposed web data surface |
 | [Daangn Used Cars (당근중고차) search](docs/features/daangn-cars-search.md) | `daangn-cars-search` | Search vehicles by region/price conditions and view details via Daangn Used Cars (당근중고차)'s publicly exposed web data surface |
 | [Consumer price & recall info lookup](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | Query Chamgagyeok (참가격) price info and Consumer24 (소비자24) product/recall info |
+| [Onnuri gift certificate merchants](docs/features/onnuri-merchant-search.md) | `onnuri-merchant-search` | Search merchant acceptance for digital or paper vouchers by area, market, name, or category (no login) |
 | [Parcel delivery tracking](docs/features/delivery-tracking.md) | `delivery-tracking` | Track delivery status by CJ Logistics (CJ대한통운)/Korea Post (우체국) invoice number |
 
 ### 🍚 Food & Drinks

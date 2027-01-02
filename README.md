@@ -70,7 +70,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 
 ## 어떤 걸 할 수 있나
 
-총 137개 스킬을 한국 실생활 영역별 카테고리로 나눴습니다. 각 영역은 아래 별도 표에 정리되어 있습니다.
+총 138개 스킬을 한국 실생활 영역별 카테고리로 나눴습니다. 각 영역은 아래 별도 표에 정리되어 있습니다.
 
 ### 🚉 이동·교통·여행
 
@@ -204,6 +204,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [당근 중고거래 검색](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | 당근 중고거래 공개 웹 데이터 표면으로 키워드·지역 기반 매물 검색과 상세 조회 |
 | [당근중고차 검색](docs/features/daangn-cars-search.md) | `daangn-cars-search` | 당근중고차 공개 웹 데이터 표면으로 지역·가격 조건 기반 차량 검색과 상세 조회 |
 | [소비자 가격·리콜정보 조회](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | 참가격 가격정보와 소비자24 물품·리콜정보 조회 |
+| [온누리상품권 가맹점 조회](docs/features/onnuri-merchant-search.md) | `onnuri-merchant-search` | 전국 가맹점의 디지털형·지류형 사용 여부를 지역·시장·상호·업종으로 조회하고, 좌표 입력 시 소속 시장까지의 거리를 제공 (로그인 불필요) |
 | [택배 배송조회](docs/features/delivery-tracking.md) | `delivery-tracking` | CJ대한통운·우체국 송장 번호로 배송 상태 조회 |
 
 ### 🍚 먹거리·주류

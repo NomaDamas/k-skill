@@ -1,0 +1,8 @@
+{
+  "name": "onnuri-merchant-search",
+  "description": "공공데이터포털의 전국 온누리상품권 가맹점을 지역·시장·상호·업종으로 조회한다. 디지털형·지류형을 구분하고, 좌표가 주어지면 소속 시장까지의 직선거리로 근처 가맹점을 찾는다.",
+  "profiles": [
+    "lookup"
+  ],
+  "frontmatter": "name: onnuri-merchant-search\ndescription: 공공데이터포털의 전국 온누리상품권 가맹점을 지역·시장·상호·업종으로 조회한다. 디지털형·지류형을 구분하고, 좌표가 주어지면 소속 시장까지의 직선거리로 근처 가맹점을 찾는다.\nlicense: MIT\nmetadata:\n  category: shopping\n  locale: ko-KR\n  phase: v1"
+}

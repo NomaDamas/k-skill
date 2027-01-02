@@ -61,7 +61,7 @@ npx -y @nomadamas/k-skill@0 update
 
 ## 能做些什么
 
-共 137 个技能，按韩国实际生活领域分类整理。每个领域都汇总在下方各自的表格中。
+共 138 个技能，按韩国实际生活领域分类整理。每个领域都汇总在下方各自的表格中。
 
 ### 🚉 出行·交通·旅行
 
@@ -195,6 +195,7 @@ npx -y @nomadamas/k-skill@0 update
 | [Daangn (당근) 二手交易搜索](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | 通过 Daangn 二手交易公开网页数据表面，进行基于关键词·地区的商品搜索与详情查询 |
 | [Daangn 二手车 (당근중고차) 搜索](docs/features/daangn-cars-search.md) | `daangn-cars-search` | 通过 Daangn 二手车公开网页数据表面，进行基于地区·价格条件的车辆搜索与详情查询 |
 | [消费者价格·召回信息查询](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | 查询真价格 (참가격) 价格信息与消费者24物品·召回信息 |
+| [温努里商品券加盟店查询](docs/features/onnuri-merchant-search.md) | `onnuri-merchant-search` | 按地区、市场、店名或行业查询支持数字券或纸质券的加盟店（无需登录） |
 | [快递配送查询](docs/features/delivery-tracking.md) | `delivery-tracking` | 通过 CJ 大韩通运·邮政事业本部运单号查询配送状态 |
 
 ### 🍚 美食·酒类
