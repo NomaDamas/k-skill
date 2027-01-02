@@ -203,6 +203,7 @@ k-skill이 에이전트를 **한국 서비스**에 연결해 준다면, 아래 �
 | [번개장터 검색](docs/features/bunjang-search.md) | `bunjang-search` | 번개장터 검색, 상세조회, 선택적 찜/채팅, AI TOON export |
 | [당근 중고거래 검색](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | 당근 중고거래 공개 웹 데이터 표면으로 키워드·지역 기반 매물 검색과 상세 조회 |
 | [당근중고차 검색](docs/features/daangn-cars-search.md) | `daangn-cars-search` | 당근중고차 공개 웹 데이터 표면으로 지역·가격 조건 기반 차량 검색과 상세 조회 |
+| [엔카 1인 신조 중고차 검색·시세 분석](docs/features/encar-one-owner-search.md) | `encar-one-owner-search` | 엔카 공개 검색·보험이력 JSON으로 국산·수입·전기차 1인 신조(렌터카 제외, 흰색·검은색·쥐색 우선) 매물 검색·시세 분석 및 클릭 가능한 상세 링크 제공 |
 | [소비자 가격·리콜정보 조회](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | 참가격 가격정보와 소비자24 물품·리콜정보 조회 |
 | [택배 배송조회](docs/features/delivery-tracking.md) | `delivery-tracking` | CJ대한통운·우체국 송장 번호로 배송 상태 조회 |
 

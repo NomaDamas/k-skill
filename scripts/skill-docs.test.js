@@ -385,7 +385,7 @@ test("trademark-reviewed skills publish the combined legal disclaimer", () => {
     fs.existsSync(path.join(repoRoot, skillName, "references", "DISCLAIMER.md")),
   );
 
-  assert.equal(reviewedSkills.length, 43, "expected the complete trademark-reviewed skill set");
+  assert.equal(reviewedSkills.length, 44, "expected the complete trademark-reviewed skill set");
 
   for (const skillName of reviewedSkills) {
     const disclaimerPath = path.join(skillName, "references", "DISCLAIMER.md");
@@ -4658,4 +4658,21 @@ test("building register public docs use standard PNU land-category digits", () =
   assert.match(featureGuide, /토지구분\(1\)/);
   assert.match(featureGuide, /`1`\(일반 토지\)[\s\S]*`platGbCd=0`/);
   assert.match(featureGuide, /`2`\(산\)[\s\S]*`platGbCd=1`/);
+});
+
+test("repository docs advertise encar-one-owner-search read-only skill", () => {
+  const readme = read("README.md");
+  const sources = read(path.join("docs", "sources.md"));
+  const skill = read(path.join("encar-one-owner-search", "SKILL.md"));
+  const featureDoc = read(path.join("docs", "features", "encar-one-owner-search.md"));
+
+  assert.ok(
+    readme.includes("| [엔카 1인 신조 중고차 검색·시세 분석](docs/features/encar-one-owner-search.md) | `encar-one-owner-search`"),
+    "README should advertise encar-one-owner-search",
+  );
+  assert.match(sources, /api\.encar\.com\/v1\/readside\/record\/vehicle/);
+  assert.match(skill, /흰색.*검은색.*쥐색/);
+  assert.match(skill, /fem\.encar\.com\/cars\/detail/);
+  assert.match(featureDoc, /fem\.encar\.com\/cars\/detail/);
+  assert.match(featureDoc, /(로그인|문의|채팅|구매|결제).*자동화/);
 });

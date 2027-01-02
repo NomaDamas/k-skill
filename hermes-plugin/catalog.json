@@ -388,6 +388,21 @@
     ]
   },
   {
+    "name": "encar-one-owner-search",
+    "description": "엔카(Encar) 공개 검색·보험이력 데이터로 국산·수입·전기차 1인 신조(렌터카 제외) 매물을 조회하고 시세를 분석한다.",
+    "category": "automotive",
+    "profiles": [
+      "lookup"
+    ],
+    "triggers": [
+      "엔카에서 1인 신조 중고차 찾아줘",
+      "엔카에서 2022년식 QM6 LPG 주행거리 10만km 1인 신조 시세 알려줘",
+      "엔카에서 수입차 BMW 5시리즈 1인 신조 매물 추천해줘",
+      "엔카에서 테슬라 모델 3나 아이오닉5 전기차 1인 신조 구해줘",
+      "엔카 차량 ID 43298126 보험이력이랑 1인 신조 여부 확인해줘"
+    ]
+  },
+  {
     "name": "ev-charger-nearby",
     "description": "Use when the user asks for Korean EV charging-station locations, charger types, or current charger status by region, station, or location text. 돌쇠에서는 공식 표면을 통한 후속 액션까지 진행한다.",
     "category": "transit",

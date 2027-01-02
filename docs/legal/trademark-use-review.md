@@ -104,6 +104,7 @@ k-skill이 제3자 표장을 **자기 서비스의 출처표시로 사용하지 
 | `daiso-product-search` | 다이소 / Daiso |
 | `danawa-price-search` | 다나와 / Danawa |
 | `delivery-tracking` | CJ대한통운, 우체국택배 |
+| `encar-one-owner-search` | 엔카 / Encar |
 | `express-bus-booking` | KOBUS |
 | `flight-ticket-search` | Google Flights |
 | `foresttrip-vacancy` | 숲나들e / Foresttrip |

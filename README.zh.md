@@ -194,6 +194,7 @@ npx -y @nomadamas/k-skill@0 update
 | [Bunjang (번개장터) 搜索](docs/features/bunjang-search.md) | `bunjang-search` | Bunjang 搜索、详情查询、可选收藏/聊天、AI TOON 导出 |
 | [Daangn (당근) 二手交易搜索](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | 通过 Daangn 二手交易公开网页数据表面，进行基于关键词·地区的商品搜索与详情查询 |
 | [Daangn 二手车 (당근중고차) 搜索](docs/features/daangn-cars-search.md) | `daangn-cars-search` | 通过 Daangn 二手车公开网页数据表面，进行基于地区·价格条件的车辆搜索与详情查询 |
+| [Encar (엔카) 一手二手车搜索与行情分析](docs/features/encar-one-owner-search.md) | `encar-one-owner-search` | 通过 Encar 公开搜索与保险记录 JSON 筛选国产·进口·电动一手车（排除租赁车，优先白/黑/灰色），提供行情统计与可点击详情链接 |
 | [消费者价格·召回信息查询](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | 查询真价格 (참가격) 价格信息与消费者24物品·召回信息 |
 | [快递配送查询](docs/features/delivery-tracking.md) | `delivery-tracking` | 通过 CJ 大韩通运·邮政事业本部运单号查询配送状态 |
 
