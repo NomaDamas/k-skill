@@ -45,6 +45,7 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `delivery-tracking` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `donation-place-search` | `submission` | 공식 폼·첨부 준비 → `clarify` 후 제출/결제/취소 |
 | `emergency-room-beds` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
+| `encar-one-owner-search` | `lookup` | 국산·수입·전기차 1인 신조(렌터카 제외) 매물·시세 조회를 완료하고, 클릭 가능한 엔카 상세 링크(`fem.encar.com/cars/detail/<Id>`)를 제공 |
 | `ev-charger-nearby` | `lookup` | 충전소 위치·충전기 유형·현재 상태 조회 완료 |
 | `ev-subsidy-status` | `submission` | 공식 폼·첨부 준비 → `clarify` 후 제출/결제/취소 |
 | `express-bus-booking` | `booking` | 공식 일정/좌석 선택 → 예약·선점 → `clarify` 후 필요한 결제 |

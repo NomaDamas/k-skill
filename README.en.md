@@ -193,6 +193,7 @@ We've divided a total of 137 skills into categories by area of Korean daily life
 | [Bunjang (번개장터) search](docs/features/bunjang-search.md) | `bunjang-search` | Bunjang (번개장터) search, detail lookup, optional likes/chat, and AI TOON export |
 | [Daangn (당근) second-hand trading search](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | Search listings by keyword/region and view details via Daangn (당근) second-hand trading's publicly exposed web data surface |
 | [Daangn Used Cars (당근중고차) search](docs/features/daangn-cars-search.md) | `daangn-cars-search` | Search vehicles by region/price conditions and view details via Daangn Used Cars (당근중고차)'s publicly exposed web data surface |
+| [Encar (엔카) 1-owner used car search & market analysis](docs/features/encar-one-owner-search.md) | `encar-one-owner-search` | Search domestic, imported, and EV 1-owner (non-rental) listings prioritizing white/black/gray colors, analyze market prices, and provide clickable Encar detail links |
 | [Consumer price & recall info lookup](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | Query Chamgagyeok (참가격) price info and Consumer24 (소비자24) product/recall info |
 | [Parcel delivery tracking](docs/features/delivery-tracking.md) | `delivery-tracking` | Track delivery status by CJ Logistics (CJ대한통운)/Korea Post (우체국) invoice number |
 

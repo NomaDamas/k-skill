@@ -1,6 +1,6 @@
 # k-skill 스킬 리스트
 
-한국 특화 검색·조회·자동화 에이전트 스킬 모음 (총 137개)
+한국 특화 검색·조회·자동화 에이전트 스킬 모음 (총 138개)
 
 ## 쇼핑 · 커머스
 - **coupang-product-search** — 쿠팡 Partners API로 상품 검색·로켓배송·가격 후보 비교
@@ -21,6 +21,7 @@
 - **building-register-search** — 건축물대장 표제부 조회 (주소·PNU 기준)
 - **court-auction-notice-search** — 대법원경매정보 부동산 매각공고·사건 조회
 - **daangn-cars-search** — 당근중고차 지역·가격 조건 차량 검색/상세
+- **encar-one-owner-search** — 엔카 국산·수입·전기차 1인 신조(렌터카 제외, 흰색·검은색·쥐색 우선) 매물 조회·시세 분석 및 클릭 가능한 상세 링크
 - **iros-registry-automation** — 인터넷등기소 등기사항증명서 발급 준비·브라우저 핸드오프
 
 ## 교통 · 예매 · 여행

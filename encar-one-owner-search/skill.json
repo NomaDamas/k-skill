@@ -1,0 +1,8 @@
+{
+  "name": "encar-one-owner-search",
+  "description": "엔카(Encar) 공개 검색·보험이력 데이터로 국산·수입·전기차 1인 신조(렌터카 제외) 매물을 조회하고 시세를 분석한다.",
+  "profiles": [
+    "lookup"
+  ],
+  "frontmatter": "name: encar-one-owner-search\ndescription: 엔카(Encar) 공개 검색·보험이력 데이터로 국산·수입·전기차 1인 신조(렌터카 제외) 매물을 조회하고 시세를 분석한다.\nlicense: MIT\nmetadata:\n  category: automotive\n  locale: ko-KR\n  phase: v1"
+}
