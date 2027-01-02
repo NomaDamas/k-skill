@@ -132,6 +132,7 @@ top-level `SKILL.md` 전체를 돌쇠 우선 실행 계약으로 전수 검토�
 | `nts-business-registration` | `submission` | 공식 폼·첨부 준비 → `clarify` 후 제출/결제/취소 |
 | `nts-tax-delinquency` | `submission` | 공식 폼·첨부 준비 → `clarify` 후 제출/결제/취소 |
 | `ohou-today-deal` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
+| `onnuri-merchant-search` | `lookup` | 요청 조건의 가맹점과 상품권 유형을 확인하고 자료 기준일, 시장 기준 거리와 카카오맵 검색 링크를 제공 |
 | `olive-young-search` | `commerce` | 공식 상품 선택 → 장바구니/checkout 준비 → `clarify` 후 주문·결제 |
 | `parking-lot-search` | `lookup` | 요청한 조회를 완료하고, 별도 후속 행동 요청 시 지원되는 공식 표면으로 연결 |
 | `popbill` | `submission` | 공식 폼·첨부 준비 → `clarify` 후 제출/결제/취소 |

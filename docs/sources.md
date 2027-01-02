@@ -274,6 +274,7 @@
 - 상가(상권)정보 다운로드 endpoint: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=<FILE_ID>&fileDetailSn=1 (파일 ID는 데이터셋 페이지에서 분기마다 갱신)
 - 상가(상권)정보 검증 미러 manifest(R2, 직접 원본 timeout 시 fallback): https://pub-c974105a1e4840bcaa264cb2a55d99a1.r2.dev/store-longevity-radar/latest.json
 - 보임(BOIM) 공개 검색(무인증 JSON): https://boim.io/search/?q=<질의>&format=json — `boim-business-search`가 전 업종 업체(소상공인시장진흥공단 상가(상권)정보)·업체가 직접 등록한 업체 카드·전통시장(소상공인시장진흥공단 전국전통시장표준데이터)을 한 번에 찾는다. 설명서 https://boim.io/openapi.json, 이용약관 https://boim.io/terms/(무단 대량 수집·재배포 금지). API 키가 필요 없으므로 `k-skill-proxy`를 경유하지 않는다. 운영: ㈜퍼블릭아이디.
+- 온누리상품권 가맹점 조회(`onnuri-merchant-search`)는 [전국 온누리상품권 가맹점 현황](https://www.data.go.kr/data/3060079/fileData.do)의 최신 CSV와 [전국전통시장표준데이터](https://www.data.go.kr/data/15012894/standard.do)의 시장 좌표를 사용한다. 두 자료는 로그인 없이 로컬에서 직접 조회한다. 가맹점 기준일은 CSV 파일명, 시장 좌표 기준일은 표준데이터 각 행에서 읽는다.
 - 보임 업체 카드·시장 요약(마크다운): 검색 결과의 `ai_md` 주소
 - 잡코리아 기업 인재검색: https://www.jobkorea.co.kr/corp/person/find — 기업회원 로그인 세션에서 마스킹 이력서/목록을 읽는 브라우저 기반 경로. 유료 열람/마스킹 해제/포지션 제안은 수동 확인 대상.
 - 사람인 기업회원 인재풀 검색: https://www.saramin.co.kr/zf_user/memcom/talent-pool/main/search — 기업회원 로그인 및 첫 기기 2차 인증 후 현재 보이는 마스킹 후보 정보를 읽는 브라우저 기반 경로. 유료 열람/연락처 확인/제안 발송은 수동 확인 대상.

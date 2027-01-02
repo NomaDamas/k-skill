@@ -61,7 +61,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 
 ## 何ができるか
 
-合計137のスキルを、韓国の実生活の領域別カテゴリに分けました。各領域は下の個別の表にまとめています。
+合計138のスキルを、韓国の実生活の領域別カテゴリに分けました。各領域は下の個別の表にまとめています。
 
 ### 🚉 移動・交通・旅行
 
@@ -195,6 +195,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 | [Daangn中古取引（당근 중고거래）検索](docs/features/daangn-used-goods-search.md) | `daangn-used-goods-search` | Daangn中古取引の公開ウェブデータ表面で、キーワード・地域ベースの物件検索と詳細照会を行います |
 | [Daangn中古車（당근중고차）検索](docs/features/daangn-cars-search.md) | `daangn-cars-search` | Daangn中古車の公開ウェブデータ表面で、地域・価格条件ベースの車両検索と詳細照会を行います |
 | [消費者価格・リコール情報の照会](docs/features/consumer-price-safety-search.md) | `consumer-price-safety-search` | チャムガギョク（참가격、参考価格）の価格情報と消費者24（소비자24）の物品・リコール情報を照会します |
+| [オンヌリ商品券加盟店検索](docs/features/onnuri-merchant-search.md) | `onnuri-merchant-search` | 地域・市場・店名・業種でデジタル版・紙版の加盟店を検索します（ログイン不要） |
 | [宅配便の配送照会](docs/features/delivery-tracking.md) | `delivery-tracking` | CJ大韓通運・郵便局の送り状番号で配送状態を照会します |
 
 ### 🍚 食べ物・酒類

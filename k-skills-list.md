@@ -156,6 +156,7 @@
 ## 생활 · 기타
 - **kakaotalk-mac** — Apple Silicon macOS 카카오톡 로컬 아카이브 검색 (katok)
 - **delivery-tracking** — CJ대한통운·우체국 택배 송장 추적
+- **onnuri-merchant-search** — 지역·시장·상호로 온누리상품권 가맹점과 디지털형·지류형 사용 여부 조회
 - **lotto-results** — 로또 회차별 당첨번호·내 번호 매칭
 - **k-schoollunch-menu** — 학교 급식 식단 조회 (NEIS)
 - **joseon-sillok-search** — 조선왕조실록 원문 키워드 검색
